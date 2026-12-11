@@ -1,0 +1,40 @@
+{
+  "matched_rating_records": 243,
+  "exact_rated_revision_matches": 0,
+  "cohort_scenario_passes": 0,
+  "cohort_scenario_evaluations": 54,
+  "indexes": [
+    {
+      "inputs": "four",
+      "n": 194,
+      "estimate": -0.056663408317914575,
+      "bootstrap_95_ci": [
+        -0.19333725697739604,
+        0.08757500850289972
+      ]
+    },
+    {
+      "inputs": "six",
+      "n": 163,
+      "estimate": 0.2866751474702821,
+      "bootstrap_95_ci": [
+        0.13835163359616898,
+        0.43038546864745286
+      ]
+    }
+  ],
+  "risk_cohorts": [
+    {
+      "year": "2022",
+      "all_alerts_per_100": 47.146529562982,
+      "known_misses": 365,
+      "unresolved_outcomes": 1093
+    },
+    {
+      "year": "2023",
+      "all_alerts_per_100": 45.465207193119625,
+      "known_misses": 267,
+      "unresolved_outcomes": 1916
+    }
+  ]
+}

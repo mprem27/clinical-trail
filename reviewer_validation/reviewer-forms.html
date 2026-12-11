@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clinical Trial Intelligence research forms</title>
+  <style>
+    :root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#193445;background:#edf4f4}
+    *{box-sizing:border-box}body{margin:0}main{max-width:850px;padding:36px 22px;margin:auto}
+    h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.13;margin:0 0 12px}
+    header p{max-width:62ch;color:#4a6473;margin-bottom:22px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    button{font:inherit;font-weight:650;color:white;background:#136c65;border:0;cursor:pointer;border-radius:7px;padding:9px 15px}
+    nav button{background:#dcebe9;color:#214248}
+    nav button[aria-selected=true]{background:#1b5b57;color:white}
+    form{background:white;border:1px solid #cfdfdf;border-radius:14px;padding:22px;box-shadow:0 12px 45px #23464e10}
+    form[hidden]{display:none}h2{font-size:1.28rem;margin:0 0 5px}.note{margin:0 0 16px;color:#4a6473}
+    fieldset{min-width:0;margin:16px 0;padding:12px;border:1px solid #d8e4e4;border-radius:7px}
+    legend{font-weight:650;padding:0 5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:13px;margin:12px 0}
+    label{display:flex;flex-direction:column;gap:4px;font-size:.92rem;font-weight:600}
+    input,select,textarea{width:100%;font:inherit;padding:7px;border:1px solid #aabfc4;border-radius:5px;background:white;color:inherit}
+    textarea{min-height:68px}.tick{display:flex;align-items:flex-start;flex-direction:row;margin:9px 0}
+    .tick input{width:auto;margin-top:6px}output{display:block;margin:12px 0;color:#154b42}
+    :focus-visible{outline:3px solid #2a8caa;outline-offset:2px}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Clinical trial review forms</h1>
+    <p>Complete the assigned form and download a CSV for the study coordinator. The browser keeps your entries in the current page.</p>
+  </header>
+  <nav role="tablist" aria-label="Research forms">
+    <button role="tab" aria-controls="expert" aria-selected="true" type="button">Expert PCI assessment</button>
+    <button role="tab" aria-controls="capacity" aria-selected="false" type="button">Review capacity</button>
+    <button role="tab" aria-controls="action" aria-selected="false" type="button">Review observation</button>
+  </nav>
+  <form id="expert" data-download="Independent_Expert_Rating.csv">
+    <h2>Independent protocol assessment</h2>
+    <p class="note">Use the assignment ID and file hash provided by your coordinator. Assess complexity from the assigned PDF.</p>
+    <div class="grid">
+      <label>Assignment ID<input name="assignment_id" required></label>
+      <label>Assigned PDF SHA-256<input name="document_sha256" pattern="[0-9a-f]{64}" required></label>
+      <label>Protocol PDF to verify<input name="protocol_pdf" type="file" accept=".pdf,application/pdf" required></label>
+      <label>Reviewer ID<input name="reviewer_id" required></label>
+      <label>Qualifications and trial experience<input name="qualification" required></label>
+      <label>Date assessed<input name="assessed_on" type="date" required></label>
+    </div>
+    <label class="tick"><input type="checkbox" name="blinded_to_pci" value="yes" required>I completed this review without seeing the CTI score.</label>
+    <label class="tick"><input type="checkbox" name="blinded_to_other_raters" value="yes" required>I completed this review without seeing other reviewers’ ratings.</label>
+    <fieldset>
+      <legend>Complexity ratings</legend>
+      <p class="note">1 very low, 2 low, 3 moderate, 4 high, 5 very high. Leave a domain blank when the protocol gives insufficient information.</p>
+      <div class="grid" id="complexity-fields"></div>
+    </fieldset>
+    <label>Reviewer feedback<textarea name="feedback"></textarea></label>
+    <input name="assessment_source_url" type="hidden">
+    <output aria-live="polite"></output>
+    <button type="submit">Verify PDF and download CSV</button>
+  </form>
+  <form id="capacity" data-download="Measured_Review_Capacity.csv" hidden>
+    <h2>Measured weekly capacity</h2>
+    <p class="note">Enter spare staff hours available to review alerts. Use minutes per attendee and the number of attendees per review.</p>
+    <div class="grid">
+      <label>Site code<input name="site_id" required></label>
+      <label>Week beginning<input name="week_of" type="date" required></label>
+      <label>Incoming trial volume<input name="incoming_trials" type="number" min="1" required></label>
+      <label>Spare staff hours<input name="available_staff_hours" type="number" min="0" step="any" required></label>
+      <label>Minutes per attendee per review<input name="minutes_per_review" type="number" min="0.01" step="any" required></label>
+      <label>Attendees per review<input name="attendees" type="number" min="1" required></label>
+    </div>
+    <label>Measurement method<textarea name="measurement_method" required></textarea></label>
+    <output aria-live="polite"></output>
+    <button type="submit">Download measured capacity CSV</button>
+  </form>
+  <form id="action" data-download="Review_Actionability.csv" hidden>
+    <h2>Review observation</h2>
+    <p class="note">Record one observed review. Use the same assignment ID for paired standard and AI-assisted observations.</p>
+    <div class="grid">
+      <label>Site code<input name="site_id" required></label>
+      <label>Assignment ID<input name="assignment_id" required></label>
+      <label>Reviewer ID<input name="reviewer_id" required></label>
+      <label>Review date<input name="reviewed_on" type="date" required></label>
+      <label>Assigned mode<select name="review_mode" required><option value="">Choose a mode</option><option value="standard">Standard</option><option value="ai_assisted">AI-assisted</option></select></label>
+      <label>Recorded total person-minutes<input name="total_person_minutes" type="number" min=".01" step="any" required></label>
+      <label>Actionable finding<select name="actionable" required><option value="">Choose</option><option value="1">Yes</option><option value="0">No</option></select></label>
+      <label>Unnecessary alert<select name="unnecessary_alert" required><option value="">Choose</option><option value="1">Yes</option><option value="0">No or no alert</option></select></label>
+    </div>
+    <label>Adjudicated finding and action taken<textarea name="findings"></textarea></label>
+    <label>Reviewer feedback<textarea name="feedback"></textarea></label>
+    <output aria-live="polite"></output>
+    <button type="submit">Download review observation CSV</button>
+  </form>
+</main>
+<script>
+  const domains=[['overall','Overall'],['domain_criteria_count','Eligibility criteria'],
+    ['domain_primary_outcomes','Primary outcomes'],['domain_secondary_outcomes','Secondary outcomes'],
+    ['domain_number_of_arms','Intervention arms'],['domain_enrollment','Enrollment burden'],
+    ['domain_text_complexity','Protocol text']];
+  for(const [name,title] of domains){
+    const label=document.createElement('label');
+    label.textContent=title;
+    const selection=document.createElement('select');
+    selection.name=name;
+    selection.required=name==='overall';
+    ['','1','2','3','4','5'].forEach(value=>selection.add(new Option(value||'Select a rating',value)));
+    label.append(selection);
+    document.querySelector('#complexity-fields').append(label);
+  }
+  const tabs=Array.from(document.querySelectorAll('[role=tab]'));
+  for(const tab of tabs){
+    tab.addEventListener('click',()=>{
+      for(const other of tabs){
+        const current=tab===other;
+        other.setAttribute('aria-selected',String(current));
+        document.getElementById(other.getAttribute('aria-controls')).hidden=!current;
+      }
+    });
+  }
+  const cap=document.querySelector('#capacity');
+  function updateCapacity(){
+    const fields=cap.elements;
+    const inputs=['available_staff_hours','minutes_per_review','incoming_trials','attendees'];
+    if(inputs.every(name=>fields[name].value!==''&&fields[name].checkValidity())){
+      const [hours,minutes,volume,attendees]=inputs.map(name=>Number(fields[name].value));
+      const rooms=Math.min(volume,Math.floor(60*hours/(minutes*attendees)));
+      cap.querySelector('output').textContent=rooms+' whole reviews per week · '+(100*rooms/volume).toFixed(1)+' per 100 screened';
+    }else{cap.querySelector('output').textContent='';}
+  }
+  cap.addEventListener('input',updateCapacity);
+  function quote(value){
+    return '"'+String(value).replaceAll('"','""')+'"';
+  }
+  for(const form of document.forms){
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const output=form.querySelector('output');
+      const fields=new FormData(form);
+      try{
+        if(form.id==='expert'){
+          const pdf=fields.get('protocol_pdf');
+          const digest=await crypto.subtle.digest('SHA-256',await pdf.arrayBuffer());
+          const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+          if(hash!==fields.get('document_sha256')){throw Error('The PDF hash differs from the assigned version.');}
+          fields.delete('protocol_pdf');
+        }
+        const entries=Array.from(fields.entries());
+        const body=[entries.map(entry=>quote(entry[0])),entries.map(entry=>quote(entry[1]))].map(row=>row.join(',')).join('\r\n');
+        const url=URL.createObjectURL(new Blob([body+'\r\n'],{type:'text/csv;charset=utf-8'}));
+        const link=document.createElement('a');
+        link.href=url;
+        link.download=form.dataset.download;
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+        if(form.id!=='capacity'){output.textContent='CSV downloaded.';}
+      }catch(error){output.textContent=error.message;}
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+{
+  "kind": "independent_archived_trial_start_evaluation",
+  "archive_revision": "3ed2eaf4a29e318030e95da1dd7b5b664fe9db12",
+  "archive_source": "anamnesis-data/clinical_trials_history",
+  "outcome_cutoff": "2026-11-27",
+  "frozen_policy_sha256": "c89679cf4dfb7ac1254dba490050583c2907ad4c393d0d2a3f2fa918452265ce",
+  "baseline_sha256": "bc1b889eba30f0cd3eb238fdd6b992a48d1ec0ad06d9df82747b8dfee418aaef",
+  "expected_cohorts": [
+    "2022",
+    "2023"
+  ],
+  "horizon_days": 1105,
+  "screened_by_year": {
+    "2022": 2303,
+    "2023": 3044
+  },
+  "excluded_overlap_or_alias": 2,
+  "endpoint_counts": {
+    "active_with_verification_date": 2749,
+    "other_or_inexact_status": 1653,
+    "exact_actual_completion": 75,
+    "unverified_active_follow_up": 26
+  },
+  "cohorts": {
+    "2022": {
+      "verified_baselines": 1945,
+      "completed_duration_n": 26,
+      "duration_mae_days": 656.3179935332474,
+      "duration_rmse_days": 724.830779663901,
+      "median_baseline_mae_days": 881.5,
+      "median_baseline_rmse_days": 913.8786950305655,
+      "risk_n": 852,
+      "risk_positive_n": 848,
+      "outcome_unresolved_n": 1093,
+      "risk_auroc": 0.6671580188679245,
+      "risk_average_precision": 0.9972767548842276,
+      "risk_brier": 0.28479030048661924,
+      "phase_n": 1611,
+      "phase_accuracy": 0.6902545003103663,
+      "phase_macro_f1": 0.5278016028619847,
+      "risk_operating_points": [
+        {
+          "budget": 2,
+          "point": {
+            "cutoff": 0.65,
+            "true_positive": 297,
+            "false_negative": 551,
+            "false_positive": 1,
+            "true_negative": 3,
+            "sensitivity": 0.35023584905660377,
+            "precision": 0.9966442953020134,
+            "alerts_per_100": 34.97652582159625,
+            "false_alerts_per_100": 0.11737089201877934
+          },
+          "budget_met": true
+        },
+        {
+          "budget": 5,
+          "point": {
+            "cutoff": 0.47,
+            "true_positive": 483,
+            "false_negative": 365,
+            "false_positive": 1,
+            "true_negative": 3,
+            "sensitivity": 0.5695754716981132,
+            "precision": 0.9979338842975206,
+            "alerts_per_100": 56.8075117370892,
+            "false_alerts_per_100": 0.11737089201877934
+          },
+          "budget_met": true
+        },
+        {
+          "budget": 10,
+          "point": {
+            "cutoff": 0.34,
+            "true_positive": 620,
+            "false_negative": 228,
+            "false_positive": 2,
+            "true_negative": 2,
+            "sensitivity": 0.7311320754716981,
+            "precision": 0.9967845659163987,
+            "alerts_per_100": 73.00469483568075,
+            "false_alerts_per_100": 0.2347417840375587
+          },
+          "budget_met": true
+        }
+      ]
+    },
+    "2023": {
+      "verified_baselines": 2558,
+      "completed_duration_n": 49,
+      "duration_mae_days": 447.0347274983377,
+      "duration_rmse_days": 499.1593188889573,
+      "median_baseline_mae_days": 520.6122448979592,
+      "median_baseline_rmse_days": 567.868086147924,
+      "risk_n": 642,
+      "risk_positive_n": 617,
+      "outcome_unresolved_n": 1916,
+      "risk_auroc": 0.7845056726094003,
+      "risk_average_precision": 0.9882760182743104,
+      "risk_brier": 0.2883512465741167,
+      "phase_n": 2154,
+      "phase_accuracy": 0.6949860724233984,
+      "phase_macro_f1": 0.537777566983718,
+      "risk_operating_points": [
+        {
+          "budget": 2,
+          "point": {
+            "cutoff": 0.65,
+            "true_positive": 189,
+            "false_negative": 428,
+            "false_positive": 2,
+            "true_negative": 23,
+            "sensitivity": 0.3063209076175041,
+            "precision": 0.9895287958115183,
+            "alerts_per_100": 29.75077881619938,
+            "false_alerts_per_100": 0.3115264797507788
+          },
+          "budget_met": true
+        },
+        {
+          "budget": 5,
+          "point": {
+            "cutoff": 0.47,
+            "true_positive": 350,
+            "false_negative": 267,
+            "false_positive": 5,
+            "true_negative": 20,
+            "sensitivity": 0.5672609400324149,
+            "precision": 0.9859154929577465,
+            "alerts_per_100": 55.29595015576324,
+            "false_alerts_per_100": 0.778816199376947
+          },
+          "budget_met": true
+        },
+        {
+          "budget": 10,
+          "point": {
+            "cutoff": 0.34,
+            "true_positive": 447,
+            "false_negative": 170,
+            "false_positive": 8,
+            "true_negative": 17,
+            "sensitivity": 0.7244732576985413,
+            "precision": 0.9824175824175824,
+            "alerts_per_100": 70.87227414330218,
+            "false_alerts_per_100": 1.2461059190031152
+          },
+          "budget_met": true
+        }
+      ]
+    }
+  },
+  "overall": {
+    "verified_baselines": 4503,
+    "completed_duration_n": 75,
+    "duration_mae_days": 519.5862597237731,
+    "duration_rmse_days": 587.2956370109049,
+    "median_baseline_mae_days": 645.72,
+    "median_baseline_rmse_days": 707.2553994138185,
+    "risk_n": 1494,
+    "risk_positive_n": 1465,
+    "outcome_unresolved_n": 3009,
+    "risk_auroc": 0.7741085088854891,
+    "risk_average_precision": 0.9936280279403918,
+    "risk_brier": 0.28632050623506194,
+    "phase_n": 3765,
+    "phase_accuracy": 0.6929614873837981,
+    "phase_macro_f1": 0.5336797098413898,
+    "risk_operating_points": [
+      {
+        "budget": 2,
+        "point": {
+          "cutoff": 0.65,
+          "true_positive": 486,
+          "false_negative": 979,
+          "false_positive": 3,
+          "true_negative": 26,
+          "sensitivity": 0.331740614334471,
+          "precision": 0.9938650306748467,
+          "alerts_per_100": 32.730923694779115,
+          "false_alerts_per_100": 0.20080321285140562
+        },
+        "budget_met": true
+      },
+      {
+        "budget": 5,
+        "point": {
+          "cutoff": 0.47,
+          "true_positive": 833,
+          "false_negative": 632,
+          "false_positive": 6,
+          "true_negative": 23,
+          "sensitivity": 0.5686006825938567,
+          "precision": 0.9928486293206198,
+          "alerts_per_100": 56.15796519410977,
+          "false_alerts_per_100": 0.40160642570281124
+        },
+        "budget_met": true
+      },
+      {
+        "budget": 10,
+        "point": {
+          "cutoff": 0.34,
+          "true_positive": 1067,
+          "false_negative": 398,
+          "false_positive": 10,
+          "true_negative": 19,
+          "sensitivity": 0.7283276450511945,
+          "precision": 0.9907149489322191,
+          "alerts_per_100": 72.08835341365462,
+          "false_alerts_per_100": 0.6693440428380187
+        },
+        "budget_met": true
+      }
+    ]
+  }
+}

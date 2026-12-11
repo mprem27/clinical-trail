@@ -1,0 +1,104 @@
+{
+  "kind": "published_independent_expert_consensus_comparison",
+  "publication_doi": "10.1186/s12874-025-02652-9",
+  "publication_source": "https://doi.org/10.1186/s12874-025-02652-9",
+  "supplement_sha256": "978032e8502f942fa159f1f1681910ecc49fb48f1f1d789346c11f0a57232b82",
+  "archive_revision": "3ed2eaf4a29e318030e95da1dd7b5b664fe9db12",
+  "expert_rated_protocols": 16,
+  "registry_id_linked": 15,
+  "archive_linked_n": 14,
+  "structured_coverage_counts": {
+    "65": 13,
+    "45": 1
+  },
+  "results": {
+    "before_pct": {
+      "fixed_structured": {
+        "n": 13,
+        "spearman_rho": 0.7262730392025629,
+        "bootstrap_95_ci": [
+          0.3132191073370339,
+          0.8986267010485811
+        ]
+      },
+      "equal_structured": {
+        "n": 13,
+        "spearman_rho": 0.5502068478807294,
+        "bootstrap_95_ci": [
+          -0.05853373302237508,
+          0.9187525738184015
+        ]
+      },
+      "training_relative": {
+        "n": 14,
+        "spearman_rho": 0.5500553383506972,
+        "bootstrap_95_ci": [
+          0.00451600662586809,
+          0.9048078149771819
+        ]
+      },
+      "fixed_six": {
+        "n": 10,
+        "spearman_rho": 0.19999999999999998,
+        "bootstrap_95_ci": [
+          -0.6128567972907596,
+          0.7372733999260077
+        ]
+      },
+      "equal_six": {
+        "n": 10,
+        "spearman_rho": 0.07878787878787878,
+        "bootstrap_95_ci": [
+          -0.68363177502704,
+          0.8019254353691437
+        ]
+      }
+    },
+    "after_pct": {
+      "fixed_structured": {
+        "n": 13,
+        "spearman_rho": 0.35912150307138935,
+        "bootstrap_95_ci": [
+          -0.16352883474339278,
+          0.6620681334313689
+        ]
+      },
+      "equal_structured": {
+        "n": 13,
+        "spearman_rho": 0.2541475252505217,
+        "bootstrap_95_ci": [
+          -0.33445373053198296,
+          0.662033061104206
+        ]
+      },
+      "training_relative": {
+        "n": 14,
+        "spearman_rho": 0.49669358260118285,
+        "bootstrap_95_ci": [
+          0.015707110786695185,
+          0.7988951919616732
+        ]
+      },
+      "fixed_six": {
+        "n": 10,
+        "spearman_rho": -0.16363636363636364,
+        "bootstrap_95_ci": [
+          -0.7735849056603774,
+          0.4885344827586173
+        ]
+      },
+      "equal_six": {
+        "n": 10,
+        "spearman_rho": -0.33333333333333326,
+        "bootstrap_95_ci": [
+          -0.763658088235294,
+          0.39653835502630724
+        ]
+      }
+    }
+  },
+  "reference": "Published expert consensus on selected difficult protocols, before and after the protocol complexity tool.",
+  "alignment": "Matched by published registry ID. The comparison uses the first verified public registry version. Exact correspondence to each rated protocol revision is unconfirmed.",
+  "full_score_sensitivity": "Eligibility count is the number of explicit top-level list items under both headings; text complexity is mean words per sentence of archived eligibility text. Neither value is a source-supplied numeric field.",
+  "interpretation": "Trial-level convergent agreement and unweighted sensitivity comparison. The weights were never fitted to the published ratings."
+}

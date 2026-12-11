@@ -1,0 +1,154 @@
+{
+  "kind": "frozen_cutoff_review_workload_sensitivity",
+  "timing_source_doi": "10.1017/cts.2026.10606",
+  "panel_minutes_per_full_feasibility_discussion": 90,
+  "policy_sha256": "c89679cf4dfb7ac1254dba490050583c2907ad4c393d0d2a3f2fa918452265ce",
+  "evaluation_sha256": "ba4bf18b37955abdbecd7b887e537af43486631ab602ef7c89498d25d9c6612e",
+  "historical_reference_prevalence": 0.0320520544643933,
+  "historical_reference_count": 8299,
+  "interpretation": [
+    "Tosun et al. reported a 90-minute multidisciplinary discussion per protocol in a published feasibility workflow.",
+    "Panel meeting hours count elapsed discussion time. Preparation, follow-up and the number of attendees are outside this estimate.",
+    "The workload scenarios translate prespecified research capacities. The study supplies a duration per review, with staffing capacity and the cost of missed prolongation still unknown for the intended use.",
+    "Case-mix standardization is a descriptive sensitivity calculation using observed cohort rates and prevalence from the older 8,299-trial test. The cutoffs were held fixed.",
+    "The break-even ratio compares expected captured prolonged cases and false alerts under a two-cost model. It is not an estimate of the true clinical benefit of review."
+  ],
+  "cohorts": {
+    "2022": [
+      {
+        "cutoff": 0.65,
+        "research_false_alert_cap_per_100": 2,
+        "scenario_false_alert_panel_hour_cap_per_100": 3.0,
+        "observed_risk_outcomes": 852,
+        "observed_negatives": 4,
+        "observed_false_alerts": 1,
+        "observed_total_alerts": 298,
+        "observed_false_alert_panel_hours_per_100": 0.176056338028169,
+        "observed_total_alert_panel_hours_per_100": 52.46478873239437,
+        "observed_false_positive_rate": 0.25,
+        "false_positive_rate_ci95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ],
+        "standardized_false_alerts_per_100": 24.198698638390166,
+        "standardized_total_alerts_per_100": 25.321276489324696,
+        "standardized_false_alert_panel_hours_per_100": 36.29804795758525,
+        "standardized_total_alert_panel_hours_per_100": 37.98191473398704,
+        "standardized_research_cap_met": false,
+        "standardized_break_even_benefit_to_false_alert_cost": 21.55636566162882
+      },
+      {
+        "cutoff": 0.47,
+        "research_false_alert_cap_per_100": 5,
+        "scenario_false_alert_panel_hour_cap_per_100": 7.5,
+        "observed_risk_outcomes": 852,
+        "observed_negatives": 4,
+        "observed_false_alerts": 1,
+        "observed_total_alerts": 484,
+        "observed_false_alert_panel_hours_per_100": 0.176056338028169,
+        "observed_total_alert_panel_hours_per_100": 85.21126760563381,
+        "observed_false_positive_rate": 0.25,
+        "false_positive_rate_ci95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ],
+        "standardized_false_alerts_per_100": 24.198698638390166,
+        "standardized_total_alerts_per_100": 26.02430504243521,
+        "standardized_false_alert_panel_hours_per_100": 36.29804795758525,
+        "standardized_total_alert_panel_hours_per_100": 39.03645756365282,
+        "standardized_research_cap_met": false,
+        "standardized_break_even_benefit_to_false_alert_cost": 13.255156524852504
+      },
+      {
+        "cutoff": 0.34,
+        "research_false_alert_cap_per_100": 10,
+        "scenario_false_alert_panel_hour_cap_per_100": 15.0,
+        "observed_risk_outcomes": 852,
+        "observed_negatives": 4,
+        "observed_false_alerts": 2,
+        "observed_total_alerts": 622,
+        "observed_false_alert_panel_hours_per_100": 0.352112676056338,
+        "observed_total_alert_panel_hours_per_100": 109.50704225352112,
+        "observed_false_positive_rate": 0.5,
+        "false_positive_rate_ci95": [
+          0.15003898915214947,
+          0.8499610108478506
+        ],
+        "standardized_false_alerts_per_100": 48.39739727678033,
+        "standardized_total_alerts_per_100": 50.74082578714871,
+        "standardized_false_alert_panel_hours_per_100": 72.5960959151705,
+        "standardized_total_alert_panel_hours_per_100": 76.11123868072306,
+        "standardized_research_cap_met": false,
+        "standardized_break_even_benefit_to_false_alert_cost": 20.6523890371089
+      }
+    ],
+    "2023": [
+      {
+        "cutoff": 0.65,
+        "research_false_alert_cap_per_100": 2,
+        "scenario_false_alert_panel_hour_cap_per_100": 3.0,
+        "observed_risk_outcomes": 642,
+        "observed_negatives": 25,
+        "observed_false_alerts": 2,
+        "observed_total_alerts": 191,
+        "observed_false_alert_panel_hours_per_100": 0.4672897196261682,
+        "observed_total_alert_panel_hours_per_100": 44.626168224299064,
+        "observed_false_positive_rate": 0.08,
+        "false_positive_rate_ci95": [
+          0.022220401284847563,
+          0.24966108950395313
+        ],
+        "standardized_false_alerts_per_100": 7.743583564284854,
+        "standardized_total_alerts_per_100": 8.725405005738716,
+        "standardized_false_alert_panel_hours_per_100": 11.61537534642728,
+        "standardized_total_alert_panel_hours_per_100": 13.088107508608076,
+        "standardized_research_cap_met": false,
+        "standardized_break_even_benefit_to_false_alert_cost": 7.886957075227752
+      },
+      {
+        "cutoff": 0.47,
+        "research_false_alert_cap_per_100": 5,
+        "scenario_false_alert_panel_hour_cap_per_100": 7.5,
+        "observed_risk_outcomes": 642,
+        "observed_negatives": 25,
+        "observed_false_alerts": 5,
+        "observed_total_alerts": 355,
+        "observed_false_alert_panel_hours_per_100": 1.1682242990654206,
+        "observed_total_alert_panel_hours_per_100": 82.94392523364486,
+        "observed_false_positive_rate": 0.2,
+        "false_positive_rate_ci95": [
+          0.08860584686802572,
+          0.3913095036954033
+        ],
+        "standardized_false_alerts_per_100": 19.358958910712133,
+        "standardized_total_alerts_per_100": 21.177146765256325,
+        "standardized_false_alert_panel_hours_per_100": 29.0384383660682,
+        "standardized_total_alert_panel_hours_per_100": 31.765720147884487,
+        "standardized_research_cap_met": false,
+        "standardized_break_even_benefit_to_false_alert_cost": 10.647392051557466
+      },
+      {
+        "cutoff": 0.34,
+        "research_false_alert_cap_per_100": 10,
+        "scenario_false_alert_panel_hour_cap_per_100": 15.0,
+        "observed_risk_outcomes": 642,
+        "observed_negatives": 25,
+        "observed_false_alerts": 8,
+        "observed_total_alerts": 455,
+        "observed_false_alert_panel_hours_per_100": 1.8691588785046729,
+        "observed_total_alert_panel_hours_per_100": 106.30841121495327,
+        "observed_false_positive_rate": 0.32,
+        "false_positive_rate_ci95": [
+          0.1720519030690798,
+          0.5158973072689775
+        ],
+        "standardized_false_alerts_per_100": 30.974334257139414,
+        "standardized_total_alerts_per_100": 33.29641988851442,
+        "standardized_false_alert_panel_hours_per_100": 46.46150138570912,
+        "standardized_total_alert_panel_hours_per_100": 49.94462983277163,
+        "standardized_research_cap_met": false,
+        "standardized_break_even_benefit_to_false_alert_cost": 13.339014650720763
+      }
+    ]
+  }
+}

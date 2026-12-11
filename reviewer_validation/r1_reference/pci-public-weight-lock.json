@@ -1,0 +1,147 @@
+{
+  "method": "Choose one specified weight vector using only pre-2024 3CTN reports at the period start.",
+  "complete_development_n": 108,
+  "holdout_start": "2024-01-01",
+  "weights": {
+    "fixed": {
+      "criteria_count": 25.0,
+      "primary_outcomes": 20.0,
+      "secondary_outcomes": 20.0,
+      "number_of_arms": 15.0,
+      "enrollment": 10.0,
+      "text_complexity": 10.0
+    },
+    "equal": {
+      "criteria_count": 16.666666666666668,
+      "primary_outcomes": 16.666666666666668,
+      "secondary_outcomes": 16.666666666666668,
+      "number_of_arms": 16.666666666666668,
+      "enrollment": 16.666666666666668,
+      "text_complexity": 16.666666666666668
+    },
+    "equal_design_domains": {
+      "criteria_count": 12.5,
+      "primary_outcomes": 12.5,
+      "secondary_outcomes": 12.5,
+      "number_of_arms": 25.0,
+      "enrollment": 25.0,
+      "text_complexity": 12.5
+    },
+    "criteria_count_x0.75": {
+      "criteria_count": 20.0,
+      "primary_outcomes": 21.333333333333332,
+      "secondary_outcomes": 21.333333333333332,
+      "number_of_arms": 16.0,
+      "enrollment": 10.666666666666666,
+      "text_complexity": 10.666666666666666
+    },
+    "criteria_count_x1.25": {
+      "criteria_count": 29.41176470588235,
+      "primary_outcomes": 18.823529411764707,
+      "secondary_outcomes": 18.823529411764707,
+      "number_of_arms": 14.117647058823529,
+      "enrollment": 9.411764705882353,
+      "text_complexity": 9.411764705882353
+    },
+    "primary_outcomes_x0.75": {
+      "criteria_count": 26.31578947368421,
+      "primary_outcomes": 15.789473684210526,
+      "secondary_outcomes": 21.05263157894737,
+      "number_of_arms": 15.789473684210526,
+      "enrollment": 10.526315789473685,
+      "text_complexity": 10.526315789473685
+    },
+    "primary_outcomes_x1.25": {
+      "criteria_count": 23.80952380952381,
+      "primary_outcomes": 23.80952380952381,
+      "secondary_outcomes": 19.047619047619047,
+      "number_of_arms": 14.285714285714286,
+      "enrollment": 9.523809523809524,
+      "text_complexity": 9.523809523809524
+    },
+    "secondary_outcomes_x0.75": {
+      "criteria_count": 26.31578947368421,
+      "primary_outcomes": 21.05263157894737,
+      "secondary_outcomes": 15.789473684210526,
+      "number_of_arms": 15.789473684210526,
+      "enrollment": 10.526315789473685,
+      "text_complexity": 10.526315789473685
+    },
+    "secondary_outcomes_x1.25": {
+      "criteria_count": 23.80952380952381,
+      "primary_outcomes": 19.047619047619047,
+      "secondary_outcomes": 23.80952380952381,
+      "number_of_arms": 14.285714285714286,
+      "enrollment": 9.523809523809524,
+      "text_complexity": 9.523809523809524
+    },
+    "number_of_arms_x0.75": {
+      "criteria_count": 25.974025974025974,
+      "primary_outcomes": 20.77922077922078,
+      "secondary_outcomes": 20.77922077922078,
+      "number_of_arms": 11.688311688311689,
+      "enrollment": 10.38961038961039,
+      "text_complexity": 10.38961038961039
+    },
+    "number_of_arms_x1.25": {
+      "criteria_count": 24.096385542168676,
+      "primary_outcomes": 19.27710843373494,
+      "secondary_outcomes": 19.27710843373494,
+      "number_of_arms": 18.072289156626507,
+      "enrollment": 9.63855421686747,
+      "text_complexity": 9.63855421686747
+    },
+    "enrollment_x0.75": {
+      "criteria_count": 25.641025641025642,
+      "primary_outcomes": 20.512820512820515,
+      "secondary_outcomes": 20.512820512820515,
+      "number_of_arms": 15.384615384615385,
+      "enrollment": 7.6923076923076925,
+      "text_complexity": 10.256410256410257
+    },
+    "enrollment_x1.25": {
+      "criteria_count": 24.390243902439025,
+      "primary_outcomes": 19.51219512195122,
+      "secondary_outcomes": 19.51219512195122,
+      "number_of_arms": 14.634146341463415,
+      "enrollment": 12.195121951219512,
+      "text_complexity": 9.75609756097561
+    },
+    "text_complexity_x0.75": {
+      "criteria_count": 25.641025641025642,
+      "primary_outcomes": 20.512820512820515,
+      "secondary_outcomes": 20.512820512820515,
+      "number_of_arms": 15.384615384615385,
+      "enrollment": 10.256410256410257,
+      "text_complexity": 7.6923076923076925
+    },
+    "text_complexity_x1.25": {
+      "criteria_count": 24.390243902439025,
+      "primary_outcomes": 19.51219512195122,
+      "secondary_outcomes": 19.51219512195122,
+      "number_of_arms": 14.634146341463415,
+      "enrollment": 9.75609756097561,
+      "text_complexity": 12.195121951219512
+    }
+  },
+  "chosen": "criteria_count_x1.25",
+  "development_rho": {
+    "fixed": 0.32455289054330516,
+    "equal": 0.25841389261170894,
+    "equal_design_domains": 0.1728267304465979,
+    "criteria_count_x0.75": 0.2691268793482816,
+    "criteria_count_x1.25": 0.36251424572080915,
+    "primary_outcomes_x0.75": 0.3265013106578476,
+    "primary_outcomes_x1.25": 0.33153099325401897,
+    "secondary_outcomes_x0.75": 0.358320295592492,
+    "secondary_outcomes_x1.25": 0.29496330437092394,
+    "number_of_arms_x0.75": 0.32576749678363415,
+    "number_of_arms_x1.25": 0.3225315814355401,
+    "enrollment_x0.75": 0.340133732655086,
+    "enrollment_x1.25": 0.3109943966354064,
+    "text_complexity_x0.75": 0.3159119687785729,
+    "text_complexity_x1.25": 0.3359644520773919
+  },
+  "archive_revision": "3ed2eaf4a29e318030e95da1dd7b5b664fe9db12",
+  "use_of_labels": "3CTN rows were available to earlier study-level analyses. The date holdout was held back for this weight choice only. Willigers is separate and exploratory."
+}

@@ -1,0 +1,303 @@
+{
+  "publication_doi": "10.1186/s12874-025-02652-9",
+  "expert_scored_studies": 16,
+  "published_study_id_links": 15,
+  "studies_with_any_public_archive_version": 15,
+  "studies_with_verified_public_archive_dates": 14,
+  "public_documents_identified": 13,
+  "public_documents_downloaded": 13,
+  "verified_exact_rated_versions": 0,
+  "by_study": [
+    {
+      "nct_id": "NCT01704495",
+      "archive_versions": 9,
+      "public_documents": [],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT03619213",
+      "archive_versions": 31,
+      "public_documents": [
+        {
+          "nct_id": "NCT03619213",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2020-11-12",
+          "reported_upload_date": "2023-03-09 02:24:00",
+          "archived_document_records": 3,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/13/NCT03619213/Prot_000.pdf",
+          "sha256": "4ed8453accdddc6453c51d6ac65fa67192e02c91deca231f2b19c6db9bf2706e",
+          "file_path": "07_Protocol_PDFs/NCT03619213-Prot_000.pdf",
+          "pages": 96,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT03953300",
+      "archive_versions": 76,
+      "public_documents": [],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT04191304",
+      "archive_versions": 50,
+      "public_documents": [
+        {
+          "nct_id": "NCT04191304",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2024-09-26",
+          "reported_upload_date": "2026-04-24 03:27:00",
+          "archived_document_records": 3,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/04/NCT04191304/Prot_000.pdf",
+          "sha256": "58379489f335d328743520ee532fb0a3c6885b72f450595ef928f50730dba283",
+          "file_path": "07_Protocol_PDFs/NCT04191304-Prot_000.pdf",
+          "pages": 208,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT04609878",
+      "archive_versions": 40,
+      "public_documents": [
+        {
+          "nct_id": "NCT04609878",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2024-11-19",
+          "reported_upload_date": "2026-02-19 10:25:00",
+          "archived_document_records": 3,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/78/NCT04609878/Prot_000.pdf",
+          "sha256": "c71b2dea54e1a2b547ae4e265eec740f872a88a04e7448568aaad3863bb26bf8",
+          "file_path": "07_Protocol_PDFs/NCT04609878-Prot_000.pdf",
+          "pages": 192,
+          "has_cover_version_text": false
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT04609904",
+      "archive_versions": 37,
+      "public_documents": [
+        {
+          "nct_id": "NCT04609904",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2024-11-19",
+          "reported_upload_date": "2026-02-19 10:32:00",
+          "archived_document_records": 3,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/04/NCT04609904/Prot_000.pdf",
+          "sha256": "6e64085afb0b73ad7569e9138dc60fbfe67c67b14f3dbfc2f39235b09e4cc969",
+          "file_path": "07_Protocol_PDFs/NCT04609904-Prot_000.pdf",
+          "pages": 178,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT04625725",
+      "archive_versions": 12,
+      "public_documents": [
+        {
+          "nct_id": "NCT04625725",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2021-12-01",
+          "reported_upload_date": "2022-05-04 06:35:00",
+          "archived_document_records": 3,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/25/NCT04625725/Prot_000.pdf",
+          "sha256": "7d4cba63360eeecff21464d9c08c577d146c8dba770f0fbc6a752c22e603d410",
+          "file_path": "07_Protocol_PDFs/NCT04625725-Prot_000.pdf",
+          "pages": 133,
+          "has_cover_version_text": true
+        },
+        {
+          "nct_id": "NCT04625725",
+          "filename": "Prot_002.pdf",
+          "reported_document_date": "2021-12-01",
+          "reported_upload_date": "2024-04-03 04:40:00",
+          "archived_document_records": 1,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/25/NCT04625725/Prot_002.pdf",
+          "sha256": "49eb77d7a4e8003a663d5f038172840a7b558e9b1a467096c940532847d612cb",
+          "file_path": "07_Protocol_PDFs/NCT04625725-Prot_002.pdf",
+          "pages": 133,
+          "has_cover_version_text": true
+        },
+        {
+          "nct_id": "NCT04625725",
+          "filename": "Prot_004.pdf",
+          "reported_document_date": "2022-06-13",
+          "reported_upload_date": "2024-12-06 12:03:00",
+          "archived_document_records": 1,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/25/NCT04625725/Prot_004.pdf",
+          "sha256": "aaf11cd41b6bc86eb5805fadc9bf4afe046104ae87ecdef6be856c8eda1d6f49",
+          "file_path": "07_Protocol_PDFs/NCT04625725-Prot_004.pdf",
+          "pages": 96,
+          "has_cover_version_text": false
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT04847232",
+      "archive_versions": 36,
+      "public_documents": [
+        {
+          "nct_id": "NCT04847232",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2023-04-19",
+          "reported_upload_date": "2025-03-05 04:41:00",
+          "archived_document_records": 3,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/32/NCT04847232/Prot_000.pdf",
+          "sha256": "7705919d459761e27f30b8ffacc1f3123e0820eb1ee1be8a9e899a54d00e1e29",
+          "file_path": "07_Protocol_PDFs/NCT04847232-Prot_000.pdf",
+          "pages": 89,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT04986202",
+      "archive_versions": 19,
+      "public_documents": [
+        {
+          "nct_id": "NCT04986202",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2022-09-23",
+          "reported_upload_date": "2025-03-26 12:02:00",
+          "archived_document_records": 3,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/02/NCT04986202/Prot_000.pdf",
+          "sha256": "f9fd0c4be46ff12258a8b9415a5d56a656bb6a04e4036bd744322a2a58f661fb",
+          "file_path": "07_Protocol_PDFs/NCT04986202-Prot_000.pdf",
+          "pages": 170,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT05056727",
+      "archive_versions": 28,
+      "public_documents": [
+        {
+          "nct_id": "NCT05056727",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2022-06-14",
+          "reported_upload_date": "2025-02-12 08:03:00",
+          "archived_document_records": 5,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/27/NCT05056727/Prot_000.pdf",
+          "sha256": "8e6d617267b9583c2184e5960cd2b14bf564221f31a9266048b507965f9c393a",
+          "file_path": "07_Protocol_PDFs/NCT05056727-Prot_000.pdf",
+          "pages": 126,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT05202262",
+      "archive_versions": 35,
+      "public_documents": [
+        {
+          "nct_id": "NCT05202262",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2024-11-07",
+          "reported_upload_date": "2025-09-18 05:17:00",
+          "archived_document_records": 2,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/62/NCT05202262/Prot_000.pdf",
+          "sha256": "61b50b2cb2236d4e092b7fb29546944a4064ffc574ac5546ba9cc86d7eda715e",
+          "file_path": "07_Protocol_PDFs/NCT05202262-Prot_000.pdf",
+          "pages": 130,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT05492877",
+      "archive_versions": 19,
+      "public_documents": [
+        {
+          "nct_id": "NCT05492877",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2023-12-07",
+          "reported_upload_date": "2025-07-17 05:39:00",
+          "archived_document_records": 2,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/77/NCT05492877/Prot_000.pdf",
+          "sha256": "6091e067f61650d3dbb1a503ad85c5420c38c374c953d9c7a8474b9b2a23a6a4",
+          "file_path": "07_Protocol_PDFs/NCT05492877-Prot_000.pdf",
+          "pages": 188,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT05573464",
+      "archive_versions": 17,
+      "public_documents": [
+        {
+          "nct_id": "NCT05573464",
+          "filename": "Prot_000.pdf",
+          "reported_document_date": "2023-12-14",
+          "reported_upload_date": "2025-09-02 03:09:00",
+          "archived_document_records": 1,
+          "public_protocol_url": "https://cdn.clinicaltrials.gov/large-docs/64/NCT05573464/Prot_000.pdf",
+          "sha256": "3d92bf4322c7631074fc5b3c5080be9cd90c21590477ce519bacafc492bcf67d",
+          "file_path": "07_Protocol_PDFs/NCT05573464-Prot_000.pdf",
+          "pages": 106,
+          "has_cover_version_text": true
+        }
+      ],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT05624450",
+      "archive_versions": 38,
+      "public_documents": [],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    },
+    {
+      "nct_id": "NCT05692180",
+      "archive_versions": 42,
+      "public_documents": [],
+      "expert_score_source": "Willigers et al., Additional File 3, before and after PCT",
+      "rated_revision_available": false,
+      "match_decision": "Linked by trial ID. The experts’ rated protocol revision/date is absent from the scoring table."
+    }
+  ],
+  "unlinked_supplement_rows": [
+    "MPO D5680C00017"
+  ],
+  "inference": "Protocol document dates and archive version numbers are observed. The supplement does not identify which of those identifiers corresponds to each independent pre- or post-review score."
+}

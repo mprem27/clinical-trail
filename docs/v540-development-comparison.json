@@ -1,0 +1,25 @@
+{
+  "evidence_role": "Retrospective development experiments on previously inspected tuning partitions. No model promotion.",
+  "feature_timing": "Source as retrieved. Planned enrollment uses explicitly estimated enrollment only. Other reported fields may reflect amendments.",
+  "duration_and_risk": {
+    "tuning_trials": 4624,
+    "risk_events": 173,
+    "released_mae_days": 251.85091862286671,
+    "released_risk": {
+      "average_precision": 0.15468018494443306,
+      "brier": 0.061892667772834926
+    },
+    "log_boosting_mae_days": 246.31443382566644,
+    "weighted_boosting_risk": {
+      "average_precision": 0.14148885313662443,
+      "brier": 0.16075098514128872
+    }
+  },
+  "phase": {
+    "tuning_trials": 14634,
+    "released_accuracy": 0.7052753860871942,
+    "released_macro_f1": 0.6813981057708356,
+    "structured_boosting_accuracy": 0.6115894492278257,
+    "structured_boosting_macro_f1": 0.5865910918716114
+  }
+}

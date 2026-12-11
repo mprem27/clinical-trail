@@ -1,0 +1,67 @@
+{
+  "input": {
+    "archive": "R1_Clinical_Trial_Evidence_Data.zip",
+    "archive_sha256": "f926c906c63b010c88e2e4982f92f41f8421090275feb665aa0e67557b4446e3",
+    "verified_payload_files": 1260,
+    "archive_members": 1261,
+    "uncompressed_bytes": 699771888
+  },
+  "risk": {
+    "model_ready": 26668,
+    "outcomes": {
+      "prolonged": 8602,
+      "non_prolonged": 9247,
+      "unresolved": 8819
+    },
+    "frozen_overlap": 4318,
+    "max_score_difference": 1.1102230246251565e-16,
+    "expanded_holdout_n": 8206,
+    "expanded_holdout_unknown": 3247,
+    "expanded_holdout_positive": 2145,
+    "expanded_holdout_negative": 2814,
+    "less_exposed_holdout": {
+      "n": 723,
+      "positive": 309,
+      "negative": 0,
+      "unknown": 414
+    },
+    "candidate_selected_by_2021_ap": "structured_text_logistic",
+    "active_released_model": "frozen",
+    "candidate_design": "Retrospective refit based on eventually observed outcomes. No candidate is activated."
+  },
+  "pci": {
+    "complete_matches": 55,
+    "incomplete_matches": 19,
+    "variants": 39,
+    "fixed_rho": 0.19648883445467424,
+    "max_absolute_ranking_change": 0.33394664202595203,
+    "paired_registry_versions": 55,
+    "pair_category_changes": 1,
+    "exact_expert_rated_revisions": 0
+  },
+  "regulatory": {
+    "manually_verified_decisions": 3,
+    "machine_linked_prestart_scores": 91,
+    "checked_decisions_with_prestart_score": 2,
+    "verified_followup_cti_benefit": 0
+  },
+  "reference_sha256": {
+    "pci-paired-version-robustness.csv": "d54759f518bd69b683fe7d0d9ebf6212c641e26a7c6aafef0eedc6e1c14dc93c",
+    "pci-public-weight-lock.json": "f8d380acb0658acba46bd7cdb2293ea395d0420f691de744a54da75199a27f3e",
+    "pci-study-level-anchors.csv": "7db27774c9f282ae20476d374f8fadd5aa13e7c1e10fbf24154612531be86411",
+    "Refreshed_Cohort_Scores.csv": "8351ad81394af9c41707cdb4d7e792a3f07bdd82e87cada214f2aa3e8ea14af3"
+  },
+  "registry_release": {
+    "apiVersion": "2.0.5",
+    "dataTimestamp": "2026-11-27T10:00:05"
+  },
+  "model_usage": {
+    "active": "existing frozen released risk model",
+    "offline_candidates": [
+      "structured_logistic",
+      "structured_text_logistic"
+    ],
+    "selection_metric": "average precision on resolved 2021 outcomes",
+    "outcome_rule": "verified duration > 1105 days"
+  }
+}

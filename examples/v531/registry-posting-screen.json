@@ -1,0 +1,12 @@
+{
+  "kind": "posting_date_screen",
+  "source_records": 101135,
+  "counts": {
+    "day_precision_unavailable": 57490,
+    "posted_after_start": 17958,
+    "prior_public_posting": 25137,
+    "same_day": 550
+  },
+  "metadata_sha256": "4cd8882422c04f8dff13f836940693224edd1b409c8a68da95d9f7279a36f1c6",
+  "interpretation": "First public posting is a record-level date. Prior posting does not recover the contents of any historical registry version."
+}

@@ -1,0 +1,14 @@
+{
+  "source_url": "https://zenodo.org/records/13984069",
+  "retrieved_url": "https://zenodo.org/api/records/13984069/files/design_groups.txt/content",
+  "title": "Clinical Trials Transformation Initiative's (CTTI) Trial Information through September 2024",
+  "doi": "10.5281/zenodo.13984069",
+  "download_date": "2026-11-28",
+  "file_path": "sources/registry/aact-20240927/design_groups.txt",
+  "sha256": "1fd978b77cf6e846a324e7634076e0e1ac140afed976df14396350632c0dd7d1",
+  "published_checksum": "md5:8b606466aa159ac2079cd3252e8aff8a",
+  "bytes": 193115836,
+  "status": "verified",
+  "license": "cc-by-4.0",
+  "nct_matches_with_design_groups": 214
+}

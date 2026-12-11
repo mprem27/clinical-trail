@@ -1,0 +1,23 @@
+{
+  "kind": "paired_trial_start_reassessment",
+  "original_test_count": 8299,
+  "matched_count": 4629,
+  "matched_positive_count": 215,
+  "frozen_policy_sha256": "c89679cf4dfb7ac1254dba490050583c2907ad4c393d0d2a3f2fa918452265ce",
+  "archived_predictions": {
+    "mae_days": 251.9814302634028,
+    "rmse_days": 323.89603201005326,
+    "average_precision": 0.12749250082748176,
+    "auroc": 0.7850228132474897,
+    "brier": 0.07120297500867508
+  },
+  "original_predictions": {
+    "mae_days": 253.46172577464796,
+    "rmse_days": 327.0546133721999,
+    "average_precision": 0.13119157516651886,
+    "auroc": 0.7852498919927082,
+    "brier": 0.066659478152485
+  },
+  "median_baseline_mae_days": 284.848563404623,
+  "provenance": "Both scores use the same released models, trial IDs and original outcomes. This previously inspected paired subset is separate from the independent validation."
+}

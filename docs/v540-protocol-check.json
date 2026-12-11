@@ -1,0 +1,119 @@
+[
+  {
+    "file": "D1_Protocol Main English D3250C00024 Public.pdf",
+    "sha256": "9ddba8611e99808351bd8308f11370e0d62aa9e7ed5af5ffc38032a0981602e2",
+    "pages": 139,
+    "text_characters": 320942,
+    "evidence_entries": 114,
+    "empty_pages": 10
+  },
+  {
+    "file": "D1_Protocol_2023-506614-40-00_redacted.pdf",
+    "sha256": "ecc749ef81fef84bfd6e83afd7015d2be65d7a3c80cfab60c6d1eb1e3bf70e66",
+    "pages": 185,
+    "text_characters": 428843,
+    "evidence_entries": 120,
+    "empty_pages": 0
+  },
+  {
+    "file": "D1_Protocol_2023-507031-38-00_redacted.pdf",
+    "sha256": "ab11d69cbb2a6e2f2409efd7f3ac188e84145dbcf6a1aeb1824893a9c27f1fde",
+    "pages": 117,
+    "text_characters": 267149,
+    "evidence_entries": 119,
+    "empty_pages": 0
+  },
+  {
+    "file": "DELIVER_NCT03619213_Protocol.pdf.pdf",
+    "sha256": "4ed8453accdddc6453c51d6ac65fa67192e02c91deca231f2b19c6db9bf2706e",
+    "pages": 96,
+    "text_characters": 207541,
+    "evidence_entries": 106,
+    "empty_pages": 5
+  },
+  {
+    "file": "DIALIZE_NCT04847232_Protocol.pdf",
+    "sha256": "7705919d459761e27f30b8ffacc1f3123e0820eb1ee1be8a9e899a54d00e1e29",
+    "pages": 89,
+    "text_characters": 193725,
+    "evidence_entries": 106,
+    "empty_pages": 5
+  },
+  {
+    "file": "ENDEAVOR_NCT04986202_Protocol.pdf",
+    "sha256": "f9fd0c4be46ff12258a8b9415a5d56a656bb6a04e4036bd744322a2a58f661fb",
+    "pages": 170,
+    "text_characters": 321178,
+    "evidence_entries": 120,
+    "empty_pages": 9
+  },
+  {
+    "file": "KALOS_NCT04609878_Protocol.pdf",
+    "sha256": "c71b2dea54e1a2b547ae4e265eec740f872a88a04e7448568aaad3863bb26bf8",
+    "pages": 192,
+    "text_characters": 601276,
+    "evidence_entries": 19,
+    "empty_pages": 0
+  },
+  {
+    "file": "LOGOS_NCT04609904_Protocol.pdf",
+    "sha256": "6e64085afb0b73ad7569e9138dc60fbfe67c67b14f3dbfc2f39235b09e4cc969",
+    "pages": 178,
+    "text_characters": 397646,
+    "evidence_entries": 117,
+    "empty_pages": 0
+  },
+  {
+    "file": "Prot_001.pdf",
+    "sha256": "6e64085afb0b73ad7569e9138dc60fbfe67c67b14f3dbfc2f39235b09e4cc969",
+    "duplicate_of": "LOGOS_NCT04609904_Protocol.pdf"
+  },
+  {
+    "file": "Prot_002.pdf",
+    "sha256": "6091e067f61650d3dbb1a503ad85c5420c38c374c953d9c7a8474b9b2a23a6a4",
+    "pages": 188,
+    "text_characters": 391086,
+    "evidence_entries": 109,
+    "empty_pages": 0
+  },
+  {
+    "file": "Prot_003.pdf",
+    "sha256": "58379489f335d328743520ee532fb0a3c6885b72f450595ef928f50730dba283",
+    "pages": 208,
+    "text_characters": 475857,
+    "evidence_entries": 126,
+    "empty_pages": 15
+  },
+  {
+    "file": "Prot_004.pdf",
+    "sha256": "3d92bf4322c7631074fc5b3c5080be9cd90c21590477ce519bacafc492bcf67d",
+    "pages": 106,
+    "text_characters": 233753,
+    "evidence_entries": 107,
+    "empty_pages": 0
+  },
+  {
+    "file": "Prot_005.pdf",
+    "sha256": "7d4cba63360eeecff21464d9c08c577d146c8dba770f0fbc6a752c22e603d410",
+    "pages": 133,
+    "text_characters": 265440,
+    "evidence_entries": 112,
+    "empty_pages": 0
+  },
+  {
+    "file": "Prot_006.pdf",
+    "sha256": "8e6d617267b9583c2184e5960cd2b14bf564221f31a9266048b507965f9c393a",
+    "pages": 126,
+    "text_characters": 296099,
+    "evidence_entries": 111,
+    "empty_pages": 1
+  },
+  {
+    "file": "Prot_007.pdf",
+    "sha256": "61b50b2cb2236d4e092b7fb29546944a4064ffc574ac5546ba9cc86d7eda715e",
+    "pages": 130,
+    "text_characters": 291609,
+    "evidence_entries": 109,
+    "empty_pages": 0
+  }
+]

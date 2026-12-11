@@ -1,0 +1,17 @@
+cohort,assessment,weight_scheme,n,spearman,ci95_lower,ci95_upper,version_alignment
+Willigers uploaded dated candidate PDFs,pre_pct,fixed_reference_pci,4,0.3999999999999999,-1.0,1.0,study_level_only
+Willigers uploaded dated candidate PDFs,pre_pct,equal_weight_pci,4,0.19999999999999996,-1.0,1.0,study_level_only
+Willigers uploaded dated candidate PDFs,pre_pct,development_selected_pci,4,0.3999999999999999,-1.0,1.0,study_level_only
+Willigers uploaded dated candidate PDFs,pre_pct,four_input_points,4,0.3999999999999999,-1.0,1.0,study_level_only
+Willigers uploaded dated candidate PDFs,pre_pct,training_relative_pci,4,0.7999999999999998,-1.0,1.0,study_level_only
+Willigers exact rated protocol PDFs,pre_pct,fixed_reference_pci,0,,,,no verified matches
+Willigers uploaded dated candidate PDFs,post_pct,fixed_reference_pci,4,-0.19999999999999996,-1.0,1.0,study_level_only
+Willigers uploaded dated candidate PDFs,post_pct,equal_weight_pci,4,0.3999999999999999,-1.0,1.0,study_level_only
+Willigers uploaded dated candidate PDFs,post_pct,development_selected_pci,4,-0.19999999999999996,-1.0,1.0,study_level_only
+Willigers uploaded dated candidate PDFs,post_pct,four_input_points,4,0.7999999999999998,-1.0,1.0,study_level_only
+Willigers uploaded dated candidate PDFs,post_pct,training_relative_pci,4,0.5999999999999999,-1.0,1.0,study_level_only
+Willigers exact rated protocol PDFs,post_pct,fixed_reference_pci,0,,,,no verified matches
+3CTN later report-start heldout records,ordinal,fixed,55,0.19648883445467427,-0.08065710557528587,0.45206619231099543,study_level_only
+3CTN later report-start heldout records,ordinal,equal,55,0.13750374155144196,-0.1437829817201438,0.4175863553168895,study_level_only
+3CTN later report-start heldout records,ordinal,equal_design_domains,55,0.11130652911499031,-0.17160232681048088,0.39149491809605647,study_level_only
+3CTN later report-start heldout records,ordinal,criteria_count_x1.25,55,0.2580394010050248,0.006626511753101923,0.4929139758346238,study_level_only

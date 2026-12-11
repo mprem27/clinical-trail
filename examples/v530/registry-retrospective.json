@@ -1,0 +1,86 @@
+{
+  "status": "retrospective_reproduction",
+  "branch": "design_task_selected",
+  "test_trials": 8299,
+  "duration_ranges": [
+    {
+      "lower_days": 1,
+      "upper_days": 180,
+      "n": 2549,
+      "mae_days": 220.37257591069744,
+      "rmse_days": 280.078387431619,
+      "bias_days": 219.87391032035018
+    },
+    {
+      "lower_days": 181,
+      "upper_days": 365,
+      "n": 1970,
+      "mae_days": 225.0447379352457,
+      "rmse_days": 294.4478215892159,
+      "bias_days": 182.3520662583073
+    },
+    {
+      "lower_days": 366,
+      "upper_days": 730,
+      "n": 2417,
+      "mae_days": 208.05509504293735,
+      "rmse_days": 253.93419224103454,
+      "bias_days": 25.372342535004623
+    },
+    {
+      "lower_days": 731,
+      "upper_days": 1825,
+      "n": 1363,
+      "mae_days": 380.9097541682754,
+      "rmse_days": 461.37272907775633,
+      "bias_days": -359.29647339202774
+    }
+  ],
+  "risk_cutoffs": [
+    {
+      "cutoff": 0.1,
+      "true_positive": 243,
+      "false_negative": 23,
+      "false_positive": 3778,
+      "true_negative": 4255,
+      "sensitivity": 0.9135338345864662,
+      "precision": 0.06043272817707038,
+      "alerts_per_100": 48.45162067719002,
+      "false_alerts_per_100": 45.523557055066874
+    },
+    {
+      "cutoff": 0.2,
+      "true_positive": 186,
+      "false_negative": 80,
+      "false_positive": 1863,
+      "true_negative": 6170,
+      "sensitivity": 0.6992481203007519,
+      "precision": 0.09077598828696926,
+      "alerts_per_100": 24.68972165321123,
+      "false_alerts_per_100": 22.448487769610797
+    },
+    {
+      "cutoff": 0.3,
+      "true_positive": 123,
+      "false_negative": 143,
+      "false_positive": 883,
+      "true_negative": 7150,
+      "sensitivity": 0.462406015037594,
+      "precision": 0.12226640159045726,
+      "alerts_per_100": 12.121942402699121,
+      "false_alerts_per_100": 10.639836124834318
+    },
+    {
+      "cutoff": 0.5,
+      "true_positive": 55,
+      "false_negative": 211,
+      "false_positive": 256,
+      "true_negative": 7777,
+      "sensitivity": 0.20676691729323307,
+      "precision": 0.17684887459807075,
+      "alerts_per_100": 3.747439450536209,
+      "false_alerts_per_100": 3.084709001084468
+    }
+  ],
+  "input_sha256": "2319dc302f281a609abcdc80a53166a230d217ef81cbd233cc0b94350a0fb43b"
+}

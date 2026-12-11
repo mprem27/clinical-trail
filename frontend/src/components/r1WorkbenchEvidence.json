@@ -1,0 +1,692 @@
+{
+  "modelReady": 26668,
+  "unresolved": 8819,
+  "cohorts": {
+    "original_4503": {
+      "screened": 4503,
+      "unresolved": 3005
+    },
+    "expanded_2022_2023": {
+      "screened": 8206,
+      "unresolved": 3247
+    },
+    "all_interventional": {
+      "screened": 13400,
+      "unresolved": 4803
+    },
+    "registered_phase_I_IV_drug": {
+      "screened": 52,
+      "unresolved": 19
+    }
+  },
+  "freshMetrics": {
+    "all_interventional": {
+      "positive": 2132,
+      "negative": 6465,
+      "release": "2026-11-27T10:00:05",
+      "auroc": 0.6824253557545392,
+      "auroc_ci95_low": 0.6701443167276695,
+      "auroc_ci95_high": 0.6936116284063965
+    },
+    "registered_phase_I_IV_drug": {
+      "positive": 13,
+      "negative": 20,
+      "release": "2026-11-27T10:00:05",
+      "auroc": 0.823076923076923,
+      "auroc_ci95_low": 0.6530067155067155,
+      "auroc_ci95_high": 0.9467776416122002
+    }
+  },
+  "aactPilot": {
+    "pilot_n": 170,
+    "negative": 49,
+    "unresolved": 121,
+    "fresh_prescored_id_overlap": 1,
+    "snapshot": "2023-10-01"
+  },
+  "replays": [
+    {
+      "cohort": "original_4503",
+      "policy": "arrival_order",
+      "budget_per_100": 5,
+      "reviewed": 225,
+      "known_sensitivity": 0.04220558202859088,
+      "precision_low": 0.27555555555555555,
+      "precision_high": 1.0,
+      "false_alerts_low_per_100": 0.0,
+      "false_alerts_high_per_100": 3.6198090162114145
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "random_seeded",
+      "budget_per_100": 5,
+      "reviewed": 225,
+      "known_sensitivity": 0.05241660993873383,
+      "precision_low": 0.3422222222222222,
+      "precision_high": 0.9911111111111112,
+      "false_alerts_low_per_100": 0.04441483455474128,
+      "false_alerts_high_per_100": 3.286697757050855
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "frozen_top_k",
+      "budget_per_100": 5,
+      "reviewed": 225,
+      "known_sensitivity": 0.08100748808713411,
+      "precision_low": 0.5288888888888889,
+      "precision_high": 1.0,
+      "false_alerts_low_per_100": 0.0,
+      "false_alerts_high_per_100": 2.353986231401288
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 5,
+      "reviewed": 225,
+      "known_sensitivity": 0.08100748808713411,
+      "precision_low": 0.5288888888888889,
+      "precision_high": 1.0,
+      "false_alerts_low_per_100": 0.0,
+      "false_alerts_high_per_100": 2.353986231401288
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 5,
+      "reviewed": 225,
+      "known_sensitivity": 0.08849557522123894,
+      "precision_low": 0.5777777777777777,
+      "precision_high": 1.0,
+      "false_alerts_low_per_100": 0.0,
+      "false_alerts_high_per_100": 2.109704641350211
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "arrival_order",
+      "budget_per_100": 10,
+      "reviewed": 450,
+      "known_sensitivity": 0.08849557522123894,
+      "precision_low": 0.28888888888888886,
+      "precision_high": 0.9977777777777778,
+      "false_alerts_low_per_100": 0.02220741727737064,
+      "false_alerts_high_per_100": 7.106373528758605
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "random_seeded",
+      "budget_per_100": 10,
+      "reviewed": 450,
+      "known_sensitivity": 0.11164057181756297,
+      "precision_low": 0.36444444444444446,
+      "precision_high": 0.9888888888888889,
+      "false_alerts_low_per_100": 0.11103708638685321,
+      "false_alerts_high_per_100": 6.351321341328004
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "frozen_top_k",
+      "budget_per_100": 10,
+      "reviewed": 450,
+      "known_sensitivity": 0.15452688904016337,
+      "precision_low": 0.5044444444444445,
+      "precision_high": 1.0,
+      "false_alerts_low_per_100": 0.0,
+      "false_alerts_high_per_100": 4.952254052853653
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 10,
+      "reviewed": 450,
+      "known_sensitivity": 0.15452688904016337,
+      "precision_low": 0.5044444444444445,
+      "precision_high": 1.0,
+      "false_alerts_low_per_100": 0.0,
+      "false_alerts_high_per_100": 4.952254052853653
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 10,
+      "reviewed": 450,
+      "known_sensitivity": 0.1572498298162015,
+      "precision_low": 0.5133333333333333,
+      "precision_high": 1.0,
+      "false_alerts_low_per_100": 0.0,
+      "false_alerts_high_per_100": 4.863424383744171
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "arrival_order",
+      "budget_per_100": 20,
+      "reviewed": 900,
+      "known_sensitivity": 0.1824370319945541,
+      "precision_low": 0.29777777777777775,
+      "precision_high": 0.9955555555555555,
+      "false_alerts_low_per_100": 0.08882966910948256,
+      "false_alerts_high_per_100": 14.035087719298245
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "random_seeded",
+      "budget_per_100": 20,
+      "reviewed": 900,
+      "known_sensitivity": 0.21443158611300203,
+      "precision_low": 0.35,
+      "precision_high": 0.99,
+      "false_alerts_low_per_100": 0.19986675549633579,
+      "false_alerts_high_per_100": 12.991339107261826
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "frozen_top_k",
+      "budget_per_100": 20,
+      "reviewed": 900,
+      "known_sensitivity": 0.2756977535738598,
+      "precision_low": 0.45,
+      "precision_high": 0.9977777777777778,
+      "false_alerts_low_per_100": 0.04441483455474128,
+      "false_alerts_high_per_100": 10.992671552298468
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 20,
+      "reviewed": 900,
+      "known_sensitivity": 0.2756977535738598,
+      "precision_low": 0.45,
+      "precision_high": 0.9977777777777778,
+      "false_alerts_low_per_100": 0.04441483455474128,
+      "false_alerts_high_per_100": 10.992671552298468
+    },
+    {
+      "cohort": "original_4503",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 20,
+      "reviewed": 900,
+      "known_sensitivity": 0.28046289993192647,
+      "precision_low": 0.4577777777777778,
+      "precision_high": 0.9966666666666667,
+      "false_alerts_low_per_100": 0.06662225183211193,
+      "false_alerts_high_per_100": 10.837219631356874
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "arrival_order",
+      "budget_per_100": 5,
+      "reviewed": 410,
+      "known_sensitivity": 0.046620046620046623,
+      "precision_low": 0.24390243902439024,
+      "precision_high": 0.6536585365853659,
+      "false_alerts_low_per_100": 1.7304411406288083,
+      "false_alerts_high_per_100": 3.7777236168657082
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "random_seeded",
+      "budget_per_100": 5,
+      "reviewed": 410,
+      "known_sensitivity": 0.05128205128205128,
+      "precision_low": 0.2682926829268293,
+      "precision_high": 0.6463414634146342,
+      "false_alerts_low_per_100": 1.7669997562758957,
+      "false_alerts_high_per_100": 3.65586156470875
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "frozen_top_k",
+      "budget_per_100": 5,
+      "reviewed": 410,
+      "known_sensitivity": 0.10442890442890443,
+      "precision_low": 0.5463414634146342,
+      "precision_high": 0.9365853658536586,
+      "false_alerts_low_per_100": 0.31684133560809163,
+      "false_alerts_high_per_100": 2.266634170119425
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 5,
+      "reviewed": 410,
+      "known_sensitivity": 0.10442890442890443,
+      "precision_low": 0.5463414634146342,
+      "precision_high": 0.9365853658536586,
+      "false_alerts_low_per_100": 0.31684133560809163,
+      "false_alerts_high_per_100": 2.266634170119425
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "arrival_order",
+      "budget_per_100": 10,
+      "reviewed": 820,
+      "known_sensitivity": 0.09696969696969697,
+      "precision_low": 0.25365853658536586,
+      "precision_high": 0.65,
+      "false_alerts_low_per_100": 3.497440896904704,
+      "false_alerts_high_per_100": 7.457957592005849
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "random_seeded",
+      "budget_per_100": 10,
+      "reviewed": 820,
+      "known_sensitivity": 0.10396270396270396,
+      "precision_low": 0.27195121951219514,
+      "precision_high": 0.6646341463414634,
+      "false_alerts_low_per_100": 3.351206434316354,
+      "false_alerts_high_per_100": 7.275164513770412
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "frozen_top_k",
+      "budget_per_100": 10,
+      "reviewed": 820,
+      "known_sensitivity": 0.19254079254079254,
+      "precision_low": 0.5036585365853659,
+      "precision_high": 0.9353658536585366,
+      "false_alerts_low_per_100": 0.6458688764318791,
+      "false_alerts_high_per_100": 4.959785522788204
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 10,
+      "reviewed": 820,
+      "known_sensitivity": 0.19254079254079254,
+      "precision_low": 0.5036585365853659,
+      "precision_high": 0.9353658536585366,
+      "false_alerts_low_per_100": 0.6458688764318791,
+      "false_alerts_high_per_100": 4.959785522788204
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "arrival_order",
+      "budget_per_100": 20,
+      "reviewed": 1641,
+      "known_sensitivity": 0.1864801864801865,
+      "precision_low": 0.2437538086532602,
+      "precision_high": 0.643510054844607,
+      "false_alerts_low_per_100": 7.128930051182062,
+      "false_alerts_high_per_100": 15.123080672678528
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "random_seeded",
+      "budget_per_100": 20,
+      "reviewed": 1641,
+      "known_sensitivity": 0.20932400932400932,
+      "precision_low": 0.2736136502132846,
+      "precision_high": 0.6581352833638026,
+      "false_alerts_low_per_100": 6.836461126005362,
+      "false_alerts_high_per_100": 14.525956617109433
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "frozen_top_k",
+      "budget_per_100": 20,
+      "reviewed": 1641,
+      "known_sensitivity": 0.35011655011655013,
+      "precision_low": 0.45764777574649607,
+      "precision_high": 0.9299207800121877,
+      "false_alerts_low_per_100": 1.4014135998050208,
+      "false_alerts_high_per_100": 10.84572264196929
+    },
+    {
+      "cohort": "expanded_2022_2023",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 20,
+      "reviewed": 1641,
+      "known_sensitivity": 0.35011655011655013,
+      "precision_low": 0.45764777574649607,
+      "precision_high": 0.9299207800121877,
+      "false_alerts_low_per_100": 1.4014135998050208,
+      "false_alerts_high_per_100": 10.84572264196929
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "arrival_order",
+      "budget_per_100": 5,
+      "reviewed": 670,
+      "known_sensitivity": 0.053939962476547844,
+      "precision_low": 0.17164179104477612,
+      "precision_high": 0.5313432835820896,
+      "false_alerts_low_per_100": 2.343283582089552,
+      "false_alerts_high_per_100": 4.141791044776119
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "random_seeded",
+      "budget_per_100": 5,
+      "reviewed": 670,
+      "known_sensitivity": 0.04971857410881801,
+      "precision_low": 0.1582089552238806,
+      "precision_high": 0.5417910447761194,
+      "false_alerts_low_per_100": 2.291044776119403,
+      "false_alerts_high_per_100": 4.208955223880597
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "frozen_top_k",
+      "budget_per_100": 5,
+      "reviewed": 670,
+      "known_sensitivity": 0.1022514071294559,
+      "precision_low": 0.3253731343283582,
+      "precision_high": 0.7820895522388059,
+      "false_alerts_low_per_100": 1.0895522388059702,
+      "false_alerts_high_per_100": 3.373134328358209
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 5,
+      "reviewed": 670,
+      "known_sensitivity": 0.1022514071294559,
+      "precision_low": 0.3253731343283582,
+      "precision_high": 0.7820895522388059,
+      "false_alerts_low_per_100": 1.0895522388059702,
+      "false_alerts_high_per_100": 3.373134328358209
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "arrival_order",
+      "budget_per_100": 10,
+      "reviewed": 1340,
+      "known_sensitivity": 0.09896810506566604,
+      "precision_low": 0.15746268656716417,
+      "precision_high": 0.5365671641791044,
+      "false_alerts_low_per_100": 4.634328358208955,
+      "false_alerts_high_per_100": 8.425373134328359
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "random_seeded",
+      "budget_per_100": 10,
+      "reviewed": 1340,
+      "known_sensitivity": 0.09380863039399624,
+      "precision_low": 0.14925373134328357,
+      "precision_high": 0.5365671641791044,
+      "false_alerts_low_per_100": 4.634328358208955,
+      "false_alerts_high_per_100": 8.507462686567164
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "frozen_top_k",
+      "budget_per_100": 10,
+      "reviewed": 1340,
+      "known_sensitivity": 0.18808630393996248,
+      "precision_low": 0.2992537313432836,
+      "precision_high": 0.7686567164179104,
+      "false_alerts_low_per_100": 2.3134328358208953,
+      "false_alerts_high_per_100": 7.007462686567164
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 10,
+      "reviewed": 1340,
+      "known_sensitivity": 0.18808630393996248,
+      "precision_low": 0.2992537313432836,
+      "precision_high": 0.7694029850746269,
+      "false_alerts_low_per_100": 2.3059701492537314,
+      "false_alerts_high_per_100": 7.007462686567164
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "arrival_order",
+      "budget_per_100": 20,
+      "reviewed": 2680,
+      "known_sensitivity": 0.20215759849906192,
+      "precision_low": 0.16082089552238807,
+      "precision_high": 0.5343283582089552,
+      "false_alerts_low_per_100": 9.313432835820896,
+      "false_alerts_high_per_100": 16.78358208955224
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "random_seeded",
+      "budget_per_100": 20,
+      "reviewed": 2680,
+      "known_sensitivity": 0.199343339587242,
+      "precision_low": 0.15858208955223882,
+      "precision_high": 0.5238805970149254,
+      "false_alerts_low_per_100": 9.522388059701493,
+      "false_alerts_high_per_100": 16.828358208955223
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "frozen_top_k",
+      "budget_per_100": 20,
+      "reviewed": 2680,
+      "known_sensitivity": 0.33161350844277676,
+      "precision_low": 0.2638059701492537,
+      "precision_high": 0.7115671641791045,
+      "false_alerts_low_per_100": 5.768656716417911,
+      "false_alerts_high_per_100": 14.723880597014926
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 20,
+      "reviewed": 2680,
+      "known_sensitivity": 0.30863039399624764,
+      "precision_low": 0.2455223880597015,
+      "precision_high": 0.6753731343283582,
+      "false_alerts_low_per_100": 6.492537313432836,
+      "false_alerts_high_per_100": 15.08955223880597
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "arrival_order",
+      "budget_per_100": 5,
+      "reviewed": 2,
+      "known_sensitivity": 0.0,
+      "precision_low": 0.0,
+      "precision_high": 0.5,
+      "false_alerts_low_per_100": 1.9230769230769231,
+      "false_alerts_high_per_100": 3.8461538461538463
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "random_seeded",
+      "budget_per_100": 5,
+      "reviewed": 2,
+      "known_sensitivity": 0.07692307692307693,
+      "precision_low": 0.5,
+      "precision_high": 1.0,
+      "false_alerts_low_per_100": 0.0,
+      "false_alerts_high_per_100": 1.9230769230769231
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "frozen_top_k",
+      "budget_per_100": 5,
+      "reviewed": 2,
+      "known_sensitivity": 0.07692307692307693,
+      "precision_low": 0.5,
+      "precision_high": 0.5,
+      "false_alerts_low_per_100": 1.9230769230769231,
+      "false_alerts_high_per_100": 1.9230769230769231
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 5,
+      "reviewed": 2,
+      "known_sensitivity": 0.07692307692307693,
+      "precision_low": 0.5,
+      "precision_high": 0.5,
+      "false_alerts_low_per_100": 1.9230769230769231,
+      "false_alerts_high_per_100": 1.9230769230769231
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "arrival_order",
+      "budget_per_100": 10,
+      "reviewed": 5,
+      "known_sensitivity": 0.0,
+      "precision_low": 0.0,
+      "precision_high": 0.6,
+      "false_alerts_low_per_100": 3.8461538461538463,
+      "false_alerts_high_per_100": 9.615384615384615
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "random_seeded",
+      "budget_per_100": 10,
+      "reviewed": 5,
+      "known_sensitivity": 0.07692307692307693,
+      "precision_low": 0.2,
+      "precision_high": 0.8,
+      "false_alerts_low_per_100": 1.9230769230769231,
+      "false_alerts_high_per_100": 7.6923076923076925
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "frozen_top_k",
+      "budget_per_100": 10,
+      "reviewed": 5,
+      "known_sensitivity": 0.15384615384615385,
+      "precision_low": 0.4,
+      "precision_high": 0.8,
+      "false_alerts_low_per_100": 1.9230769230769231,
+      "false_alerts_high_per_100": 5.769230769230769
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 10,
+      "reviewed": 5,
+      "known_sensitivity": 0.15384615384615385,
+      "precision_low": 0.4,
+      "precision_high": 0.8,
+      "false_alerts_low_per_100": 1.9230769230769231,
+      "false_alerts_high_per_100": 5.769230769230769
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "arrival_order",
+      "budget_per_100": 20,
+      "reviewed": 10,
+      "known_sensitivity": 0.15384615384615385,
+      "precision_low": 0.2,
+      "precision_high": 0.7,
+      "false_alerts_low_per_100": 5.769230769230769,
+      "false_alerts_high_per_100": 15.384615384615385
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "random_seeded",
+      "budget_per_100": 20,
+      "reviewed": 10,
+      "known_sensitivity": 0.23076923076923078,
+      "precision_low": 0.3,
+      "precision_high": 0.7,
+      "false_alerts_low_per_100": 5.769230769230769,
+      "false_alerts_high_per_100": 13.461538461538462
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "frozen_top_k",
+      "budget_per_100": 20,
+      "reviewed": 10,
+      "known_sensitivity": 0.3076923076923077,
+      "precision_low": 0.4,
+      "precision_high": 0.8,
+      "false_alerts_low_per_100": 3.8461538461538463,
+      "false_alerts_high_per_100": 11.538461538461538
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "cutoff_first_fifo_fill",
+      "budget_per_100": 20,
+      "reviewed": 10,
+      "known_sensitivity": 0.3076923076923077,
+      "precision_low": 0.4,
+      "precision_high": 0.8,
+      "false_alerts_low_per_100": 3.8461538461538463,
+      "false_alerts_high_per_100": 11.538461538461538
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 5,
+      "reviewed": 670,
+      "known_sensitivity": 0.08724202626641651,
+      "precision_low": 0.27761194029850744,
+      "precision_high": 0.6970149253731344,
+      "false_alerts_low_per_100": 1.5149253731343284,
+      "false_alerts_high_per_100": 3.611940298507463
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 10,
+      "reviewed": 1340,
+      "known_sensitivity": 0.174953095684803,
+      "precision_low": 0.2783582089552239,
+      "precision_high": 0.6970149253731344,
+      "false_alerts_low_per_100": 3.029850746268657,
+      "false_alerts_high_per_100": 7.2164179104477615
+    },
+    {
+      "cohort": "all_interventional",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 20,
+      "reviewed": 2680,
+      "known_sensitivity": 0.3344277673545966,
+      "precision_low": 0.26604477611940297,
+      "precision_high": 0.6936567164179105,
+      "false_alerts_low_per_100": 6.126865671641791,
+      "false_alerts_high_per_100": 14.67910447761194
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 5,
+      "reviewed": 2,
+      "known_sensitivity": 0.0,
+      "precision_low": 0.0,
+      "precision_high": 0.5,
+      "false_alerts_low_per_100": 1.9230769230769231,
+      "false_alerts_high_per_100": 3.8461538461538463
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 10,
+      "reviewed": 5,
+      "known_sensitivity": 0.23076923076923078,
+      "precision_low": 0.6,
+      "precision_high": 0.8,
+      "false_alerts_low_per_100": 1.9230769230769231,
+      "false_alerts_high_per_100": 3.8461538461538463
+    },
+    {
+      "cohort": "registered_phase_I_IV_drug",
+      "policy": "two_stage_frozen",
+      "budget_per_100": 20,
+      "reviewed": 10,
+      "known_sensitivity": 0.3076923076923077,
+      "precision_low": 0.4,
+      "precision_high": 0.8,
+      "false_alerts_low_per_100": 3.8461538461538463,
+      "false_alerts_high_per_100": 11.538461538461538
+    }
+  ],
+  "pci": {
+    "complete_matches": 55,
+    "incomplete_matches": 19,
+    "variants": 39,
+    "fixed_rho": 0.19648883445467424,
+    "max_absolute_ranking_change": 0.33394664202595203,
+    "paired_registry_versions": 55,
+    "pair_category_changes": 1,
+    "exact_expert_rated_revisions": 0
+  },
+  "regulatory": {
+    "manually_verified_decisions": 3,
+    "machine_linked_prestart_scores": 91,
+    "checked_decisions_with_prestart_score": 2,
+    "verified_followup_cti_benefit": 0
+  }
+}
