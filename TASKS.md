@@ -1,0 +1,26 @@
+# Tasks
+
+- [x] Read the development brief and locate the verified local project baseline.
+- [x] Extract and verify the preserved baseline in a separate workspace.
+- [x] Locate original reviewer files, paper and research evidence.
+- [x] Reproduce the frozen held-out summary in base R.
+- [x] Verify the local Git baseline.
+- [x] Implement the application name and server-side integration settings.
+- [x] Add the CDISC Standards metadata screen and its mock-backed API tests.
+- [x] Replay the duration and risk benchmark and report the three review scenarios.
+- [x] Apply and verify compatible frontend dependency updates.
+- [x] Verify v5.4.1 branding, missing-key behavior and native authentication in Chrome.
+- [ ] Verify live authorized CDISC retrieval and the remaining browser controls.
+- [x] Implement exact NCT search with source-linked metadata and exercise it against the live registry API.
+- [x] Verify live registry and Europe PMC search pagination and save a Europe PMC publication in Chrome.
+- [x] Diagnose fragmented KALOS text and implement and test layout recovery.
+- [x] Extend and verify structured, page-linked protocol outputs and preserve review history through re-extraction.
+- [x] Reproduce budget experiments and PCI sensitivity and document external evidence gaps.
+- [x] Verify the local synthetic participant DM and ADSL mapping and its CSV and SAS transport downloads.
+- [x] Run CORE and Pinnacle 21 Community on the synthetic DM draft and import the original reports in Chrome.
+- [x] Add CDASHIG, ADaMIG and dated terminology requests through the owner-only CDISC Library adapter.
+- [x] Produce DM and ADSL Define-XML drafts and verify both against the CDISC schema and their transport files.
+- [x] Add observed participant summaries and a missing-input listing to the clinical programming download.
+- [ ] Add supported additional participant inputs and reference terminology validation.
+- [ ] Verify remaining screens, lifecycle and interaction inventory.
+- [ ] Complete automated tests, defensive review, performance evidence and release acceptance.

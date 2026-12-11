@@ -1,0 +1,239 @@
+{
+  "scope": "Three synthetic participants. Software verification only.",
+  "cdisc_schema_source": "https://github.com/cdisc-org/data-definition-engine/tree/85aa3c4fbb0ecc2c916fd7dc872d781b57630386/schemas",
+  "schema_source_zip_sha256": "00ac17be9f227add663b169243d6f5f789c0572d7baee0ae884338a8fbe7464e",
+  "browser_archive_check": {
+    "rows": 3,
+    "datasets": [
+      {
+        "dataset": "DM",
+        "variables": 14,
+        "schema_valid": true,
+        "xpt_sha256": "d5cfd6dd3405ce051188f4aa1b7d1e77ff9cdff604084bef354915253018895d",
+        "xml_sha256": "bf2f08630abc68e1de4e5093649909ba402d8a20f361d738b621772dfd5c2f80"
+      },
+      {
+        "dataset": "ADSL",
+        "variables": 9,
+        "schema_valid": true,
+        "xpt_sha256": "e2a11ee95ba0fc7fd2be0fde78c8a394911f60ed12b4281637e5026141cbbca9",
+        "xml_sha256": "1f536d28129648a1dc72e1d30473e009936f7f87c10a1eb77553f14ef68f43b9"
+      }
+    ]
+  },
+  "core_input_xpt_sha256": "6a35d0ab616242c11605ae48cb5faebdc0e0b9d1ab8be9ae50d9aa9b274587ec",
+  "core_comparison": {
+    "without-define": {
+      "source": "cdisc-core",
+      "source_sha256": "2b4d0049bf0844c88e63004596bf09aaf6b6f7126bf080d757ab9d4ba95ba0b0",
+      "metadata": {
+        "engine_version": "1.0.0",
+        "standard": "SDTMIG",
+        "standard_version": "V3.4",
+        "datasets": 1
+      },
+      "rule_status_counts": {
+        "SKIPPED": 395,
+        "SUCCESS": 153,
+        "ISSUE REPORTED": 14
+      },
+      "issue_summary_rows": 14,
+      "reported_occurrences": 20,
+      "issues": [
+        {
+          "dataset": "DM",
+          "rule": "CORE-000047",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000208",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000209",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000210",
+          "count": 3,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000296",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000334",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000355",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000655",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000656",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000739",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-001043",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-002056",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-002084",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-002095",
+          "count": 1,
+          "severity": ""
+        }
+      ],
+      "define_version": null,
+      "execution_errors": []
+    },
+    "with-define": {
+      "source": "cdisc-core",
+      "source_sha256": "f04827462be84e0398b6a5d9d576a291d3c7bc72d0691e417f255aa04acd5b35",
+      "metadata": {
+        "engine_version": "1.0.0",
+        "standard": "SDTMIG",
+        "standard_version": "V3.4",
+        "datasets": 1
+      },
+      "rule_status_counts": {
+        "SKIPPED": 367,
+        "SUCCESS": 181,
+        "ISSUE REPORTED": 13,
+        "EXECUTION ERROR": 1
+      },
+      "issue_summary_rows": 13,
+      "reported_occurrences": 19,
+      "issues": [
+        {
+          "dataset": "DM",
+          "rule": "CORE-000047",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000208",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000209",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000210",
+          "count": 3,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000296",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000334",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000355",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000655",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000656",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000739",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-001043",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-002056",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-002095",
+          "count": 1,
+          "severity": ""
+        }
+      ],
+      "define_version": "2.1.0",
+      "execution_errors": [
+        {
+          "core_id": "CORE-002001",
+          "cdisc_rule_id": "CG0002",
+          "message": "--DUR is populated in the dataset but is not listed as 'Collected' in the define-xml document.",
+          "skip_reason": "SQL operation execution error: SQL error in sqlgetdefinevariablesmetadata operation: Metadata extraction of DMDUR failed - metadata not found (DM)"
+        }
+      ]
+    }
+  }
+}

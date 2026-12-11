@@ -1,11 +1,13 @@
 """Project-bound protocol evidence, version comparison and human review."""
 from __future__ import annotations
+import hashlib
 import json
 import re
 import uuid
 from typing import Literal
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import text
 from .services.data_service import now
 from .services.protocol_service import MAX_PROTOCOL_BYTES, extract_document, availability_audit, compare_texts, domain_score
 
@@ -23,6 +25,12 @@ class Review(BaseModel):
     notes: str = Field(min_length=5, max_length=4000)
     fields: dict = Field(default_factory=dict, max_length=20)
     source_pages: dict[str, int] = Field(default_factory=dict, max_length=20)
+    extraction_revision: int | None = Field(default=None, ge=1)
+
+
+class Reextract(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    expected_revision: int = Field(ge=1)
 
 
 class Availability(BaseModel):
@@ -40,18 +48,47 @@ def attach_protocol_routes(app):
     store.execute('CREATE TABLE IF NOT EXISTS v5_protocols (id VARCHAR(64) PRIMARY KEY, project_id VARCHAR(64) NOT NULL, group_id VARCHAR(64) NOT NULL, title TEXT NOT NULL, created_at TEXT NOT NULL, payload TEXT NOT NULL)')
     store.execute('CREATE TABLE IF NOT EXISTS v5_protocol_reviews (id VARCHAR(64) PRIMARY KEY, project_id VARCHAR(64) NOT NULL, protocol_id VARCHAR(64) NOT NULL, user_id VARCHAR(64) NOT NULL, created_at TEXT NOT NULL, payload TEXT NOT NULL)')
     store.execute('CREATE INDEX IF NOT EXISTS v5_protocols_project ON v5_protocols(project_id,created_at)')
+    store.execute('''
+        CREATE TABLE IF NOT EXISTS v541_protocol_extractions (
+            project_id VARCHAR(64) NOT NULL,
+            protocol_id VARCHAR(64) NOT NULL REFERENCES v5_protocols(id),
+            revision INTEGER NOT NULL CHECK (revision > 0),
+            extracted_at TEXT NOT NULL,
+            payload TEXT NOT NULL,
+            PRIMARY KEY (project_id, protocol_id, revision)
+        )
+    ''')
     router = APIRouter(prefix='/api/v5', tags=['Protocol evidence'])
 
-    def get(pid, docid):
-        records = store.execute('SELECT * FROM v5_protocols WHERE id=:id AND project_id=:pid', {'id': docid, 'pid': pid}, True)
+    def get(pid, docid, revision=None, include_history=True):
+        params = {'id': docid, 'pid': pid}
+        records = store.execute('SELECT * FROM v5_protocols WHERE id=:id AND project_id=:pid', params, True)
         if not records:
             raise HTTPException(404, 'Protocol not found in this project.')
         value = records[0]
         payload = json.loads(value.pop('payload'))
-        reviews = store.execute('SELECT * FROM v5_protocol_reviews WHERE protocol_id=:id AND project_id=:pid ORDER BY created_at DESC', {'id': docid, 'pid': pid}, True)
-        result = {**value, **payload, 'reviews': [{**r, 'payload': json.loads(r['payload'])} for r in reviews]}
+        current_revision = payload.get('extraction_revision', 1)
+        current_time = payload.get('extracted_at', value['created_at'])
+        selected_revision = current_revision if revision is None else revision
+        if selected_revision != current_revision:
+            archived = store.one('''
+                SELECT payload FROM v541_protocol_extractions
+                WHERE project_id=:pid AND protocol_id=:id AND revision=:rev
+            ''', {**params, 'rev': selected_revision})
+            if archived is None:
+                raise HTTPException(404, 'Extraction revision not found.')
+            payload = json.loads(archived['payload'])
+        reviews = read_revision_reviews(store, pid, docid, selected_revision)
+        result = {**value, **payload, 'reviews': reviews, 'extraction_revision': selected_revision,
+                  'current_extraction_revision': current_revision}
+        if include_history:
+            history = store.execute('''
+                SELECT revision, extracted_at FROM v541_protocol_extractions
+                WHERE project_id=:pid AND protocol_id=:id ORDER BY revision DESC
+            ''', params, True)
+            result['extraction_history'] = [{'revision': current_revision, 'extracted_at': current_time}, *history]
         if reviews:
-            latest = json.loads(reviews[0]['payload'])
+            latest = reviews[0]['payload']
             result['review_status'] = latest['status']
             result['reviewed_features'] = {**result['features'], **latest['fields']}
         from .services.pci_service import calculate_pci_details
@@ -66,7 +103,6 @@ def attach_protocol_routes(app):
             prior = store.execute('SELECT id FROM v5_protocols WHERE group_id=:gid AND project_id=:pid', {'gid': group_id, 'pid': project['id']}, True)
             if not prior:
                 raise HTTPException(404, 'Version family not found in this project.')
-        import hashlib
         digest=hashlib.sha256(raw).hexdigest()
         prior = store.execute("SELECT id FROM v5_protocols WHERE project_id=:pid AND CAST(payload AS jsonb)->>'source_sha256'=:digest AND (:family='' OR group_id=:family) ORDER BY created_at LIMIT 1",
                               {'pid':project['id'],'digest':digest,'family':group_id or ''}, True)
@@ -86,6 +122,7 @@ def attach_protocol_routes(app):
         (directory / (document_id + suffix)).write_bytes(raw)
         payload['original_filename'] = filename.replace('\\', '/').split('/')[-1][:200]
         stamp = now()
+        payload.update(extraction_revision=1, extracted_at=stamp)
         store.execute('INSERT INTO v5_protocols(id,project_id,group_id,title,created_at,payload) VALUES (:id,:pid,:gid,:title,:stamp,:payload) ON CONFLICT (id) DO NOTHING', {'id': document_id, 'pid': project['id'], 'gid': group_id or document_id, 'title': title, 'stamp': stamp, 'payload': json.dumps(payload, allow_nan=False)})
         app.state.audit(project['id'], user['id'], 'protocol.import', {'protocol_id': document_id, 'source_sha256': payload['source_sha256']})
         return get(project['id'], document_id)
@@ -96,8 +133,8 @@ def attach_protocol_routes(app):
         rows = store.execute('SELECT id FROM v5_protocols WHERE project_id=:pid ORDER BY created_at DESC', {'pid': project['id']}, True)
         result = []
         for row in rows[:200]:
-            item = get(project['id'], row['id'])
-            result.append({k: v for k, v in item.items() if k not in {'text', 'pages', 'evidence', 'reviews'}})
+            item = get(project['id'], row['id'], include_history=False)
+            result.append({k: v for k, v in item.items() if k not in {'text', 'pages', 'evidence', 'reviews', 'outline'}})
         return {'items': result}
 
     @router.post('/protocols/text', status_code=201)
@@ -122,6 +159,58 @@ def attach_protocol_routes(app):
     def protocol(req: Request, docid: str):
         return get(app.state.require_project(req)['id'], docid)
 
+    @router.get('/protocols/{docid}/extractions/{revision}')
+    def extraction(req: Request, docid: str, revision: int):
+        return get(app.state.require_project(req)['id'], docid, revision)
+
+    @router.post('/protocols/{docid}/reextract')
+    def reextract(req: Request, docid: str, value: Reextract):
+        project = app.state.require_project(req, roles={'owner', 'researcher'})
+        pid = project['id']
+        user = app.state.current_user(req)
+        doc = get(pid, docid, include_history=False)
+        if doc['extraction_revision'] != value.expected_revision:
+            raise HTTPException(409, 'The extraction changed. Reopen the protocol and try again.')
+        filename = doc['original_filename']
+        suffix = '.pdf' if filename.lower().endswith('.pdf') else '.txt'
+        path = app.state.project_registry(pid).root / 'protocols' / (doc['id'] + suffix)
+        try:
+            if path.is_symlink() or not path.is_file():
+                raise OSError('Protocol source missing')
+            with path.open('rb') as stream:
+                raw = stream.read(MAX_PROTOCOL_BYTES + 1)
+        except OSError:
+            raise HTTPException(409, 'The original protocol file is unavailable. Re-extraction requires the stored source.') from None
+        if len(raw) > MAX_PROTOCOL_BYTES or hashlib.sha256(raw).hexdigest() != doc['source_sha256']:
+            raise HTTPException(409, 'The stored file does not match the protocol source checksum.')
+        try:
+            refreshed = extract_document(raw, filename)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+
+        params = {'id': docid, 'pid': pid}
+        with store.transaction() as conn:
+            row = conn.execute(text('''
+                SELECT created_at, payload FROM v5_protocols WHERE id=:id AND project_id=:pid FOR UPDATE
+            '''), params).mappings().one()
+            old = json.loads(row['payload'])
+            revision = old.get('extraction_revision', 1)
+            if revision != value.expected_revision:
+                raise HTTPException(409, 'The extraction changed. Reopen the protocol and try again.')
+            changed = any(old.get(key) != new_value for key, new_value in refreshed.items())
+            if changed:
+                conn.execute(text('''
+                    INSERT INTO v541_protocol_extractions (project_id,protocol_id,revision,extracted_at,payload)
+                    VALUES (:pid,:id,:rev,:stamp,:payload)
+                '''), {**params, 'rev': revision, 'stamp': old.get('extracted_at', row['created_at']), 'payload': row['payload']})
+                refreshed.update(original_filename=filename, extraction_revision=revision + 1, extracted_at=now())
+                conn.execute(text('UPDATE v5_protocols SET payload=:payload WHERE id=:id AND project_id=:pid'),
+                             {**params, 'payload': json.dumps(refreshed, allow_nan=False)})
+        if changed:
+            app.state.audit(pid, user['id'], 'protocol.reextract',
+                            {'protocol_id': docid, 'source_sha256': doc['source_sha256'], 'extraction_revision': revision + 1})
+        return get(pid, docid)
+
     @router.post('/protocols/{docid}/review')
     def review(req: Request, docid: str, value: Review):
         project = app.state.require_project(req, roles={'owner', 'reviewer'})
@@ -145,9 +234,21 @@ def attach_protocol_routes(app):
         for field, page in value.source_pages.items():
             if field not in value.fields or not 1 <= page <= len(doc.get('pages', [])):
                 raise HTTPException(422,'Specify a page in this protocol for each referenced correction.')
-        record = value.model_dump()
-        store.execute('INSERT INTO v5_protocol_reviews(id,project_id,protocol_id,user_id,created_at,payload) VALUES (:id,:pid,:doc,:uid,:stamp,:payload)', {'id': uuid.uuid4().hex, 'pid': project['id'], 'doc': docid, 'uid': user['id'], 'stamp': now(), 'payload': json.dumps(record, allow_nan=False)})
-        app.state.audit(project['id'], user['id'], 'protocol.review', {'protocol_id': docid, 'status': value.status, 'source_sha256': doc['source_sha256']})
+        revision = value.extraction_revision if value.extraction_revision is not None else 1
+        record = {**value.model_dump(), 'extraction_revision': revision}
+        params = {'pid': project['id'], 'doc': docid}
+        with store.transaction() as conn:
+            current = conn.execute(text('''
+                SELECT payload FROM v5_protocols WHERE project_id=:pid AND id=:doc FOR UPDATE
+            '''), params).scalar_one()
+            if json.loads(current).get('extraction_revision', 1) != revision:
+                raise HTTPException(409, 'The extraction changed. Reopen the current revision before recording a review.')
+            conn.execute(text('''
+                INSERT INTO v5_protocol_reviews (id,project_id,protocol_id,user_id,created_at,payload)
+                VALUES (:id,:pid,:doc,:uid,:stamp,:payload)
+            '''), {**params, 'id': uuid.uuid4().hex, 'uid': user['id'], 'stamp': now(), 'payload': json.dumps(record, allow_nan=False)})
+        app.state.audit(project['id'], user['id'], 'protocol.review',
+                        {'protocol_id': docid, 'status': value.status, 'source_sha256': doc['source_sha256'], 'extraction_revision': revision})
         return get(project['id'], docid)
 
     @router.post('/protocols/availability/audit')
@@ -169,6 +270,16 @@ def attach_protocol_routes(app):
     app.include_router(router)
 
 
+def read_revision_reviews(store, project_id: str, document_id: str, revision: int) -> list:
+    rows = store.execute('''
+        SELECT * FROM v5_protocol_reviews
+        WHERE project_id=:pid AND protocol_id=:id
+          AND COALESCE(CAST(payload AS jsonb)->>'extraction_revision', '1')=:rev
+        ORDER BY created_at DESC, id DESC
+    ''', {'pid': project_id, 'id': document_id, 'rev': str(revision)}, True)
+    return [{**row, 'payload': json.loads(row['payload'])} for row in rows]
+
+
 def retrieve_project_evidence(app, project_id: str, query: str) -> list:
     """Small lexical retrieval, explicitly not a biomedical embedding index."""
     rows = app.state.platform_store.execute('SELECT id,title,payload FROM v5_protocols WHERE project_id=:pid ORDER BY created_at DESC', {'pid': project_id}, True)
@@ -176,13 +287,14 @@ def retrieve_project_evidence(app, project_id: str, query: str) -> list:
     found = []
     for row in rows[:40]:
         doc = json.loads(row['payload'])
-        reviews = app.state.platform_store.execute('SELECT payload FROM v5_protocol_reviews WHERE project_id=:pid AND protocol_id=:id ORDER BY created_at DESC', {'pid': project_id, 'id': row['id']}, True)
-        status = json.loads(reviews[0]['payload'])['status'] if reviews else 'pending'
-        if status == 'rejected':
+        revision = doc.get('extraction_revision', 1)
+        reviews = read_revision_reviews(app.state.platform_store, project_id, row['id'], revision)
+        status = reviews[0]['payload']['status'] if reviews else 'pending'
+        if status == 'rejected' or (revision > 1 and not reviews):
             continue
         for e in doc['evidence']:
             score = sum(t in e['quote'].lower() for t in terms)
             if score:
-                found.append((score, {'document_id': row['id'], 'title': row['title'], 'page': e['page'], 'section': e['section'], 'text': e['quote'], 'source_sha256': doc['source_sha256'], 'review_status': status}))
+                found.append((score, {'document_id': row['id'], 'title': row['title'], 'page': e['page'], 'section': e['section'], 'text': e['quote'], 'source_sha256': doc['source_sha256'], 'review_status': status, 'extraction_revision': revision}))
     found.sort(key=lambda item: item[0], reverse=True)
     return [item[1] for item in found[:5]]

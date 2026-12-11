@@ -19,7 +19,7 @@ export function EmailVerificationLink({children}:{children:ReactNode}){
  useEffect(()=>{if(token)history.replaceState(null,'',location.pathname+location.search)},[token]);
  async function confirm(){setBusy(true);setError('');try{await v52Request('/auth/verify-email',{method:'POST',body:JSON.stringify({token})});setConfirmed(true)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
  if(!token||done)return <>{children}</>;
- return <div className="v52-confirm"><section className="v52-surface"><ShieldCheck size={38}/><h1>{confirmed?'Email confirmed':'Confirm your email'}</h1><p>{confirmed?'Your email address is verified. Sign in to continue your research.':'Confirm that you requested this verification for your Clinical Trial Intelligence account.'}</p>{error&&<p role="alert" className="v52-error">{error}</p>}{confirmed?<button className="btn primary" onClick={()=>setDone(true)}>Continue to workbench</button>:<button className="btn primary" disabled={busy} onClick={confirm}>{busy?'Confirming…':'Confirm email address'}</button>}</section></div>;
+ return <div className="v52-confirm"><section className="v52-surface"><ShieldCheck size={38}/><h1>{confirmed?'Email confirmed':'Confirm your email'}</h1><p>{confirmed?'Your email address is verified. Sign in to continue your research.':'Confirm that you requested this verification for your CTI Workbench account.'}</p>{error&&<p role="alert" className="v52-error">{error}</p>}{confirmed?<button className="btn primary" onClick={()=>setDone(true)}>Continue to workbench</button>:<button className="btn primary" disabled={busy} onClick={confirm}>{busy?'Confirming…':'Confirm email address'}</button>}</section></div>;
 }
 
 export function VerificationGate({children}:{children:ReactNode}){

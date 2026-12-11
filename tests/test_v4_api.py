@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 from datetime import datetime, timedelta
+from contextlib import asynccontextmanager
 
 import pandas as pd
 import pytest
@@ -18,8 +19,16 @@ from backend.app.services.data_service import DatasetRegistry
 
 def make_client(tmp_path, token=''):
     config = Settings(storage_dir=str(tmp_path / 'store'), database_url='', openai_api_key='', api_bearer_token=token, _env_file=None)
-    app = FastAPI()
     registry = DatasetRegistry(config)
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        try:
+            yield
+        finally:
+            registry.engine.dispose()
+
+    app = FastAPI(lifespan=lifespan)
     app.state.registry = registry
     app.state.settings = config
     from backend.app.v4_routes import attach_v4_routes

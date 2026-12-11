@@ -1,0 +1,288 @@
+{
+  "run_date": "2026-12-11",
+  "scope": "Three synthetic participants. Software verification only.",
+  "participant_fixture": "data/sample/clinical-subjects-synthetic.csv",
+  "fixture_sha256": "43243279fc2c230c60f39395de35653e94339e5e21fee643fd81cc10ffd023d8",
+  "transport": {
+    "file": "dm.xpt",
+    "format": "SAS XPORT v5",
+    "sha256": "9335eee94059e2ca7c8285414de9e152679608618b94701bd18470d4c1c15c31"
+  },
+  "core_release": "https://github.com/verisianHQ/cdisc-rules-engine/releases/tag/v1.0.0",
+  "core_source_zip_sha256": "1f44c17ce1a0891bcc6c0a8b739d38c057db4b36c39519742754f820e2efc563",
+  "core_command": "python core.py validate -s sdtmig -v 3-4 -d <directory with dm.xpt> -mem -p disabled -of JSON -o <report stem>",
+  "core_missing_inputs": {
+    "define_xml_rules": 28,
+    "study_tagging_file_rules": 1
+  },
+  "pinnacle_configuration": {
+    "application_file_version": "4.2.0.5013",
+    "engine": "FDA 2508.1",
+    "standard": "SDTM-IG 3.4 (FDA)",
+    "terminology": "2026-03-27",
+    "define_xml": "omitted for DM-only software fixture",
+    "checks_performed_ui": 290,
+    "messages_generated_ui": 23
+  },
+  "reports": {
+    "cdisc-core": {
+      "source": "cdisc-core",
+      "source_sha256": "7146c1cdbe00dc9bc8dc8d1e34da8a5a648a4862f01a58c5a85919ec11092a7a",
+      "metadata": {
+        "engine_version": "1.0.0",
+        "standard": "SDTMIG",
+        "standard_version": "V3.4",
+        "datasets": 1
+      },
+      "rule_status_counts": {
+        "SKIPPED": 395,
+        "SUCCESS": 153,
+        "ISSUE REPORTED": 14
+      },
+      "issue_summary_rows": 14,
+      "reported_occurrences": 20,
+      "issues": [
+        {
+          "dataset": "DM",
+          "rule": "CORE-000047",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000208",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000209",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000210",
+          "count": 3,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000296",
+          "count": 2,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000334",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000355",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000655",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000656",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-000739",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-001043",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-002056",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-002084",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "CORE-002095",
+          "count": 1,
+          "severity": ""
+        }
+      ]
+    },
+    "pinnacle21": {
+      "source": "pinnacle21",
+      "source_sha256": "00e7c59da02b9a0ed14494f3bf5a0bfe0d8aa675aca7e439de7ec9c12943912a",
+      "metadata": {
+        "engine_label": "FDA 2508.1",
+        "engine_version": "4.2.0",
+        "warnings": [
+          "The original report flags validator configuration limitations.",
+          "MedDRA not configured",
+          "SNOMED not configured"
+        ]
+      },
+      "rule_status_counts": {},
+      "issue_summary_rows": 23,
+      "reported_occurrences": 24,
+      "issues": [
+        {
+          "dataset": "GLOBAL",
+          "rule": "DD0101",
+          "count": 1,
+          "severity": "Reject"
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1115",
+          "count": 1,
+          "severity": "Reject"
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1106",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1107",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1108",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1109",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1110",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1111",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1112",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "GLOBAL",
+          "rule": "SD1113",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0056",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD0057",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD1121",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD2236",
+          "count": 1,
+          "severity": ""
+        },
+        {
+          "dataset": "DM",
+          "rule": "SD2237",
+          "count": 2,
+          "severity": ""
+        }
+      ]
+    }
+  }
+}

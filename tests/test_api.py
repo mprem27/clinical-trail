@@ -47,8 +47,11 @@ def test_atomic_upload_and_persistent_provenance(client):
     assert dataset['row_count'] == 1 and dataset['sha256'] and not dataset['is_fixture']
     from backend.app.services.data_service import DatasetRegistry
     registry = DatasetRegistry(client.app.state.settings)
-    assert registry.get_dataset(dataset['id'])['sha256'] == dataset['sha256']
-    assert registry.raw_path(dataset['id']).read_bytes() == raw
+    try:
+        assert registry.get_dataset(dataset['id'])['sha256'] == dataset['sha256']
+        assert registry.raw_path(dataset['id']).read_bytes() == raw
+    finally:
+        registry.engine.dispose()
     assert {row['id'] for row in client.get('/api/v1/datasets').json()['items']} == {'sample-fixture', 'registry-v5205', dataset['id']}
 
 

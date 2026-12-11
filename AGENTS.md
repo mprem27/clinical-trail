@@ -10,3 +10,6 @@
 8. Sample data is for software smoke tests only.
 9. Every final result must be reproducible from code/configuration.
 10. Treat CTI as research decision support, not clinical or regulatory advice.
+11. Record each milestone in DEVELOPMENT_PROGRESS.md, TASKS.md, TEST_RESULTS.md and HANDOFF.md. Checkpoint tested changes locally.
+12. Keep technical release identifiers out of user-facing application branding. Preserve dataset, model and clinical standard versions where they establish provenance.
+13. Keep credentials on the server and registry data at the study level.

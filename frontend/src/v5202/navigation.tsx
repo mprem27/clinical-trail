@@ -10,6 +10,8 @@ export const navigation = [
  ['phase-model','Phase Model',BrainCircuit],['data','Data Manager',Database],['ai-pipeline','AI Pipeline',Activity],
  ['trial-timeline','Trial Timeline',Clock],['xai','Explainability',Zap],['recruitment','Recruitment',Users],
  ['what-if','What-If Lab',Sliders],['fusion','Data Fusion',Layers],['roles','Access Control',Shield],
+ ['standards','CDISC Standards',BookOpen],
+ ['clinical-programming','Clinical Programming',FlaskConical],
 ] as const;
 export const coreRoutes = new Set(['overview','explorer','predict','protocols','digital-twin','models','assistant','workspace']);
 export const evidenceRoutes = new Set(['ai-pipeline','trial-timeline','xai','recruitment','what-if','fusion','science-studio']);
@@ -19,5 +21,5 @@ export const titles:Record<string,string> = {
  experiments:'Experiments',academy:'Phase Academy','phase-model':'Phase model',assistant:'Research assistant',data:'Data Manager',
  'research-hub':'Research Hub','digital-twin':'Scenarios','formula-studio':'Formula Studio','validation-lab':'Validation Lab',
  'ai-pipeline':'Model pipeline','trial-timeline':'Trial timeline',xai:'Explainability',recruitment:'Recruitment','what-if':'What-If Lab',
- fusion:'Data fusion',roles:'Access control',
+ fusion:'Data fusion',roles:'Access control',standards:'CDISC Standards','clinical-programming':'Clinical Programming',
 };

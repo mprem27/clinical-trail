@@ -17,16 +17,30 @@ function projectId(){return sessionStorage.getItem('cti-project-id')||'preview-p
 function conversationList(){const state=fixture(),id=projectId();return state.conversations[id]||(state.conversations[id]=[])}
 function clone<T>(value:T):T{return structuredClone(value)}
 export function errorText(error:unknown){return error instanceof Error?error.message:'Something went wrong. Please retry.'}
-export async function platformRequest<T>(path:string,options:RequestInit={},timeoutMs=90000):Promise<T>{
+export function platformRequest<T>(path:string,options:RequestInit={},timeoutMs=90000):Promise<T>{
+  return requestPlatform(path,options,timeoutMs,response=>response.status===204
+    ? Promise.resolve({} as T)
+    : response.json().catch(()=>({detail:`Request failed (${response.status}).`})));
+}
+export function platformDownload(path:string,body:FormData):Promise<Blob>{
+  return requestPlatform(path,{method:'POST',body},90000,async response=>{
+    if(!response.headers.get('content-type')?.startsWith('application/zip')) throw new Error('The requested ZIP was not returned.');
+    return response.blob();
+  });
+}
+async function requestPlatform<T>(path:string,options:RequestInit,timeoutMs:number,readBody:(response:Response)=>Promise<T>):Promise<T>{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
   const headers=new Headers(options.headers);
   if(options.body&&!(options.body instanceof FormData))headers.set('Content-Type','application/json');
   const id=sessionStorage.getItem('cti-project-id');if(id)headers.set('X-Project-ID',id);
   try{
     const response=await fetch(`${BASE}${path}`,{...options,headers,credentials:'include',signal:controller.signal});
-    const body=response.status===204?{}:await response.json().catch(()=>({detail:`Request failed (${response.status}).`}));
-    if(!response.ok){if(response.status===401&&!path.startsWith('/auth/'))window.dispatchEvent(new Event('cti-session-expired'));throw new Error(typeof body.detail==='string'?body.detail:JSON.stringify(body.detail||body))}
-    return body as T;
+    if(!response.ok){
+      const body=await response.json().catch(()=>({detail:`Request failed (${response.status}).`}));
+      if(response.status===401&&!path.startsWith('/auth/'))window.dispatchEvent(new Event('cti-session-expired'));
+      throw new Error(typeof body.detail==='string'?body.detail:JSON.stringify(body.detail||body));
+    }
+    return await readBody(response);
   }catch(error){if(error instanceof DOMException&&error.name==='AbortError')throw new Error('This request timed out. Check the service and retry.');if(error instanceof TypeError)throw new Error('Cannot reach the project service. Check that the backend is running and retry.');throw error}
   finally{clearTimeout(timer)}
 }

@@ -1,0 +1,193 @@
+[
+  {
+    "name": "Preview, column mapping, import and auto-prediction",
+    "ok": true,
+    "details": "101 rows imported, preview processed 100",
+    "seconds": 15.971
+  },
+  {
+    "name": "Trial 101 and versioned CSV",
+    "ok": true,
+    "seconds": 3.088
+  },
+  {
+    "name": "Cohort paging and full export",
+    "ok": true,
+    "seconds": 12.104
+  },
+  {
+    "name": "Open Overview",
+    "ok": true,
+    "seconds": 0.118
+  },
+  {
+    "name": "Open Studies",
+    "ok": true,
+    "seconds": 0.083
+  },
+  {
+    "name": "Open Prediction Studio",
+    "ok": true,
+    "seconds": 0.054
+  },
+  {
+    "name": "Open Protocol evidence",
+    "ok": true,
+    "seconds": 0.076
+  },
+  {
+    "name": "Open Scenarios",
+    "ok": true,
+    "seconds": 0.098
+  },
+  {
+    "name": "Open Model registry",
+    "ok": true,
+    "seconds": 0.069
+  },
+  {
+    "name": "Open Research assistant",
+    "ok": true,
+    "seconds": 0.084
+  },
+  {
+    "name": "Open Workspace settings",
+    "ok": true,
+    "seconds": 0.149
+  },
+  {
+    "name": "Open Science Studio",
+    "ok": true,
+    "seconds": 0.225
+  },
+  {
+    "name": "Open Research home",
+    "ok": true,
+    "seconds": 0.085
+  },
+  {
+    "name": "Open Research sources",
+    "ok": true,
+    "seconds": 0.044
+  },
+  {
+    "name": "Open Saved library",
+    "ok": true,
+    "seconds": 0.044
+  },
+  {
+    "name": "Open Research Hub",
+    "ok": true,
+    "seconds": 0.051
+  },
+  {
+    "name": "Open Protocol complexity",
+    "ok": true,
+    "seconds": 0.076
+  },
+  {
+    "name": "Open Formula Studio",
+    "ok": true,
+    "seconds": 0.066
+  },
+  {
+    "name": "Open Experiments",
+    "ok": true,
+    "seconds": 0.071
+  },
+  {
+    "name": "Open Validation Lab",
+    "ok": true,
+    "seconds": 0.052
+  },
+  {
+    "name": "Open Phase Academy",
+    "ok": true,
+    "seconds": 0.11
+  },
+  {
+    "name": "Open Phase model",
+    "ok": true,
+    "seconds": 0.055
+  },
+  {
+    "name": "Open Data Manager",
+    "ok": true,
+    "seconds": 0.106
+  },
+  {
+    "name": "Open Model pipeline",
+    "ok": true,
+    "seconds": 0.079
+  },
+  {
+    "name": "Open Trial timeline",
+    "ok": true,
+    "seconds": 0.051
+  },
+  {
+    "name": "Open Explainability",
+    "ok": true,
+    "seconds": 0.05
+  },
+  {
+    "name": "Open Recruitment",
+    "ok": true,
+    "seconds": 0.051
+  },
+  {
+    "name": "Open What-If Lab",
+    "ok": true,
+    "seconds": 0.037
+  },
+  {
+    "name": "Open Data fusion",
+    "ok": true,
+    "seconds": 0.054
+  },
+  {
+    "name": "Open Access control",
+    "ok": true,
+    "seconds": 0.084
+  },
+  {
+    "name": "Animation follows the selected cohort and trial",
+    "ok": true,
+    "seconds": 3.599
+  },
+  {
+    "name": "Dataset assistant count",
+    "ok": true,
+    "seconds": 0.314
+  },
+  {
+    "name": "Dataset assistant reads the corrected source row",
+    "ok": true,
+    "seconds": 5.098
+  },
+  {
+    "name": "Customize graphs at 390",
+    "ok": true,
+    "seconds": 0.489
+  },
+  {
+    "name": "Customize graphs at 768",
+    "ok": true,
+    "seconds": 0.403
+  },
+  {
+    "name": "Customize graphs at 1366",
+    "ok": true,
+    "seconds": 0.285
+  },
+  {
+    "name": "Clinical tables",
+    "ok": true,
+    "seconds": 0.342
+  },
+  {
+    "name": "Browser exceptions",
+    "ok": true,
+    "seconds": 0.002
+  }
+]

@@ -35,6 +35,10 @@ class Settings(BaseSettings):
     database_url: str = Field(default='', repr=False)
     aact_snapshot_path: str = './data/raw/aact_snapshot'
     processed_data_path: str = './data/processed'
+    hf_token: str = Field(default='', repr=False)
+    cdisc_api_key: str = Field(default='', repr=False)
+    clinical_rscript: str = ''
+    clinical_r_library: str = ''
     openai_api_key: str = Field(default='', repr=False)
     openai_model: str = 'gpt-6.1-sol'
     gemini_api_key: str = Field(default='', repr=False)

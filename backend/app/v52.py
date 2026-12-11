@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from sqlalchemy import text
 
 from .platform_store import token_digest
-from .research_sources import Source, SourceUnavailable, citation_url, clean_text, search
+from .research_sources import CURSOR, PAGED_SOURCES, Source, SourceUnavailable, citation_url, clean_text, search
 from .services.data_service import now
 
 TOKEN_SECONDS = 3600
@@ -54,6 +54,27 @@ def send_account_email(config, email, subject, message):
         raise EmailUnavailable('Email delivery is unavailable. Retry later or contact the server operator.') from None
 
 
+class RegistryDetails(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    phases: list[str] = Field(default_factory=list, max_length=20)
+    status: str | None = Field(default=None, max_length=80)
+    enrollment: int | None = Field(default=None, ge=0)
+    enrollment_type: str | None = Field(default=None, max_length=30)
+    sponsor: str | None = Field(default=None, max_length=300)
+    conditions: list[str] = Field(default_factory=list, max_length=20)
+    interventions: list[str] = Field(default_factory=list, max_length=20)
+    has_results: bool | None = None
+    documents_reported: int | None = Field(default=None, ge=0)
+    study_start: str | None = Field(default=None, max_length=20)
+    primary_completion: str | None = Field(default=None, max_length=20)
+    study_completion: str | None = Field(default=None, max_length=20)
+    eligibility_excerpt: str | None = Field(default=None, max_length=4000)
+    primary_outcomes: list[str] = Field(default_factory=list, max_length=10)
+    secondary_outcomes: list[str] = Field(default_factory=list, max_length=10)
+    locations_reported: int | None = Field(default=None, ge=0)
+    countries: list[str] = Field(default_factory=list, max_length=20)
+
+
 class Evidence(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
     source: Source
@@ -64,6 +85,7 @@ class Evidence(BaseModel):
     citation: str = Field(min_length=1,max_length=500)
     published_at: str | None = Field(default=None,max_length=80)
     retrieved_at: str = Field(min_length=1,max_length=80)
+    trial: RegistryDetails | None = None
 
     @field_validator('title','summary','citation','published_at')
     @classmethod
@@ -80,6 +102,8 @@ class Evidence(BaseModel):
 
     @model_validator(mode='after')
     def source_link(self):
+        if self.trial is not None and self.source != 'clinicaltrials':
+            raise ValueError('Trial metadata belongs to a ClinicalTrials.gov record.')
         if self.url != citation_url(self.source,self.id):
             raise ValueError('The citation URL must match the evidence source and identifier.')
         if not self.title or not self.citation:
@@ -130,15 +154,18 @@ def attach_v52_routes(app):
     router = APIRouter(prefix='/api/v5.2', tags=['Research library and account'])
 
     @router.get('/research/search')
-    def research_search(request:Request, source:Source, q:str=Query(min_length=1,max_length=300), limit:int=Query(default=10,ge=1,le=20)):
+    def research_search(request:Request, source:Source, q:str=Query(min_length=1,max_length=300),
+                        limit:int=Query(default=10,ge=1,le=20), cursor:str|None=Query(default=None,max_length=2048)):
         project = app.state.require_project(request)
         if not q.strip() or any(ord(c) < 32 for c in q):
             raise HTTPException(422,'Provide a nonempty search query without control characters.')
+        if cursor is not None and (source not in PAGED_SOURCES or not CURSOR.fullmatch(cursor)):
+            raise HTTPException(422, 'Provide a paging cursor returned for this research source.')
         user = app.state.current_user(request)
         if not store.rate_limit('v52-search:'+project['id']+':'+user['id'],limit=60,window=60):
             raise HTTPException(429,'Research search limit reached. Retry in one minute.')
         try:
-            result = search(source,q.strip(),limit)
+            result = search(source,q.strip(),limit,**({'cursor': cursor} if cursor is not None else {}))
         except SourceUnavailable as exc:
             raise HTTPException(503,str(exc)) from None
         stamp = time.time()
@@ -147,9 +174,10 @@ def attach_v52_routes(app):
             conn.execute(text('DELETE FROM v52_evidence_cache WHERE project_id=:project AND expires_at<=:stamp'),{'project':project['id'],'stamp':stamp})
             for item in result['items']:
                 evidence = Evidence.model_validate(item)
+                payload = evidence.model_dump_json(exclude={'trial'} if evidence.trial is None else None, exclude_unset=True)
                 conn.execute(text('INSERT INTO v52_evidence_cache(id,project_id,source,source_id,retrieved_at,cached_at,expires_at,payload) VALUES(:id,:project,:source,:source_id,:retrieved,:stamp,:expiry,:payload) ON CONFLICT(project_id,source,source_id,retrieved_at) DO UPDATE SET cached_at=excluded.cached_at,expires_at=excluded.expires_at,payload=excluded.payload'),
                     {'id':uuid.uuid4().hex,'project':project['id'],'source':evidence.source,'source_id':evidence.id,
-                     'retrieved':evidence.retrieved_at,'stamp':stamp,'expiry':stamp+CACHE_SECONDS,'payload':evidence.model_dump_json()})
+                     'retrieved':evidence.retrieved_at,'stamp':stamp,'expiry':stamp+CACHE_SECONDS,'payload':payload})
             conn.execute(text('DELETE FROM v52_evidence_cache WHERE id IN (SELECT id FROM v52_evidence_cache WHERE project_id=:project ORDER BY cached_at DESC,id LIMIT 100000 OFFSET 2000)'),{'project':project['id']})
         return result
 

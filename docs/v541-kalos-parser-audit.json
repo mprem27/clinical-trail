@@ -1,0 +1,68 @@
+{
+  "pypdf": {
+    "chars": 601085,
+    "pages_without_text": 0,
+    "literal_terms": {
+      "eligible": {
+        "count": 0,
+        "first_pages": []
+      },
+      "study_design": {
+        "count": 0,
+        "first_pages": []
+      },
+      "endpoints": {
+        "count": 0,
+        "first_pages": []
+      },
+      "primary": {
+        "count": 0,
+        "first_pages": []
+      },
+      "visits": {
+        "count": 516,
+        "first_pages": [
+          5,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    }
+  },
+  "pdfium": {
+    "chars": 549873,
+    "pages_without_text": 0,
+    "literal_terms": {
+      "eligible": {
+        "count": 0,
+        "first_pages": []
+      },
+      "study_design": {
+        "count": 0,
+        "first_pages": []
+      },
+      "endpoints": {
+        "count": 0,
+        "first_pages": []
+      },
+      "primary": {
+        "count": 0,
+        "first_pages": []
+      },
+      "visits": {
+        "count": 516,
+        "first_pages": [
+          5,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    }
+  },
+  "purpose": "Embedded document text comparison on KALOS. Keyword counts only, with no extracted clinical fields or PCI validation claims.",
+  "observation": "The PDF's page 8 renders with readable section headings. Both default text extractors introduce spaces within many words. No outline bookmarks were present."
+}

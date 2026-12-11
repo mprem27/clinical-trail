@@ -1,0 +1,46 @@
+[
+  {
+    "source": "clinicaltrials",
+    "query": "stroke rehabilitation",
+    "page_size": 2,
+    "observed_total": 5234,
+    "retrieved_at": "2026-12-11T17:45:07.771007+00:00",
+    "page_ids": [
+      [
+        "NCT03279848",
+        "NCT01144715"
+      ],
+      [
+        "NCT04821518",
+        "NCT01405378"
+      ]
+    ],
+    "first_public_source_url": "https://clinicaltrials.gov/study/NCT03279848",
+    "page_item_sha256": [
+      "5cb2bb30ff68ab8faa1928ed6dfabf75c617bbdf1f7280885c7ce52f8d70e603",
+      "f87da93a419cc65a0ea9f453d58b5d24e164f3797c934c6e8433b5336c6b4fb2"
+    ]
+  },
+  {
+    "source": "europepmc",
+    "query": "stroke rehabilitation",
+    "page_size": 2,
+    "observed_total": 163116,
+    "retrieved_at": "2026-12-11T17:45:09.810791+00:00",
+    "page_ids": [
+      [
+        "MED:42605919",
+        "MED:42852356"
+      ],
+      [
+        "MED:43141185",
+        "MED:42968902"
+      ]
+    ],
+    "first_public_source_url": "https://europepmc.org/article/MED/42605919",
+    "page_item_sha256": [
+      "88e97819566813b511d94da266dedf1495cf42f73948a0318f61ad96db12f66b",
+      "ffde50eff026f16f92b0486caa57ffc883a526f629703c1a0343260b74523cbe"
+    ]
+  }
+]

@@ -89,8 +89,11 @@ def test_owner_invites_member_and_reviewer_cannot_mutate_research(owner):
 
 
 def test_settings_validation_and_chat_persistence(owner, monkeypatch):
+    from backend.app import platform
     from backend.app.services import assistant_service
     client, project = owner
+    stamp = platform.now()
+    monkeypatch.setattr(platform, 'now', lambda: stamp)
     assert client.put('/api/v5/projects/'+project['id']+'/settings',json={'chat_daily_limit':-1}).status_code == 422
     assert client.put('/api/v5/projects/'+project['id']+'/settings',json={'chat_daily_limit':1,'default_provider':'auto'}).status_code == 200
     chat = client.post('/api/v5/conversations',json={'title':'Research notes'}).json()
@@ -109,6 +112,9 @@ def test_settings_validation_and_chat_persistence(owner, monkeypatch):
     response = client.post(path,json={'message':'Explain PCI','dataset_id':'sample-fixture','nct_id':'NCT-SAMPLE-001'})
     assert response.status_code == 200, response.text
     assert response.json()['reply'] == 'The sample is a software fixture.'
+    assert [(row['role'], row['status']) for row in response.json()['messages']] == [
+        ('user', 'failed'), ('user', 'complete'), ('assistant', 'complete'),
+    ]
     assert response.json()['references'][0]['dataset_id'] == 'sample-fixture'
     assert seen[0]['history'] and seen[0]['selected_study']['nct_id'] == 'NCT-SAMPLE-001'
     assert client.post(path,json={'message':'Another','dataset_id':'sample-fixture'}).status_code == 429

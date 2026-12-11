@@ -40,7 +40,7 @@ export function PlatformGate({children}:{children:(context:PlatformContextValue)
   const context:PlatformContextValue={bootstrap,project,projects:bootstrap.projects,user,selectProject,openProjects,can:capability=>capabilities[capability],refresh,signOut};
   return <VerificationGate><PlatformContext.Provider value={context}>{children(context)}</PlatformContext.Provider></VerificationGate>;
 }
-function Brand(){return <div className="v5-auth-logo"><span className="brand-mark"><i/><i/></span><strong>Clinical Trial<br/>Intelligence</strong></div>}
+function Brand(){return <div className="v5-auth-logo"><span className="brand-mark"><i/><i/></span><strong>Clinical Trial<br/>Intelligence Workbench</strong></div>}
 
 function ProjectLauncher({bootstrap,user,onOpen,onSignOut,onCreated}:{bootstrap:Bootstrap;user:User;onOpen:(id:string)=>void;onSignOut:()=>Promise<void>;onCreated:(project:Project)=>Promise<void>}){
   const [search,setSearch]=useState(''),[role,setRole]=useState('all'),[error,setError]=useState(''),[busy,setBusy]=useState(false);

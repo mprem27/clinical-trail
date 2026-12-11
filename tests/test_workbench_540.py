@@ -78,6 +78,66 @@ def test_protocol_duplicate_and_page_evidence(client):
     assert client.post(url,json={**review,'source_pages':{'enrollment':2}}).status_code==422
 
 
+def test_reextract_archives_the_earlier_human_review(client):
+    from backend.app.v5_protocol import retrieve_project_evidence
+
+    sample = ('STUDY DESIGN\nA randomized study for a software test.\n'
+              'Target enrollment: 120\nSchedule of activities\nVisit 2 at Week 4.')
+    uploaded = client.post('/api/v5/protocols/text', json={'title': 'Old protocol', 'text': sample})
+    assert uploaded.status_code == 201, uploaded.text
+    doc = uploaded.json()
+    path = '/api/v5/protocols/' + doc['id']
+    store = client.app.state.platform_store
+    archived_format = {'key': doc['id']}
+    # Match the shape of an extraction saved before the outline and revision fields existed.
+    row = store.one('SELECT payload FROM v5_protocols WHERE id=:key', archived_format)
+    old = json.loads(row['payload'])
+    for key in ('outline', 'extraction_revision', 'extracted_at'):
+        del old[key]
+    store.execute('UPDATE v5_protocols SET payload=:payload WHERE id=:key',
+                  {**archived_format, 'payload': json.dumps(old)})
+    review = {'status': 'corrected', 'notes': 'Checked enrollment on page one.',
+              'fields': {'enrollment': 130}, 'source_pages': {'enrollment': 1}}
+    previous = client.post(path + '/review', json=review).json()
+    assert previous['reviewed_features']['enrollment'] == 130
+    assert retrieve_project_evidence(client.app, doc['project_id'], 'enrollment')
+
+    response = client.post(path + '/reextract', json={'expected_revision': 1})
+    assert response.status_code == 200, response.text
+    current = response.json()
+    assert current['source_sha256'] == doc['source_sha256']
+    assert [r['revision'] for r in current['extraction_history']] == [2, 1]
+    assert current['extraction_revision'] == 2 and current['review_status'] == 'pending'
+    assert 'reviewed_features' not in current and current['reviews'] == []
+    assert not retrieve_project_evidence(client.app, doc['project_id'], 'enrollment')
+    assert current['outline']['visits'][0]['label'] == 'Visit 2'
+    original = client.get(path + '/extractions/1').json()
+    assert original['reviews'] == previous['reviews']
+    assert original['reviewed_features']['enrollment'] == 130
+    assert original['current_extraction_revision'] == 2
+    assert 'outline' not in original
+
+    assert client.post(path + '/review', json=review).status_code == 409
+    assert client.post(path + '/reextract', json={'expected_revision': 1}).status_code == 409
+    same = client.post(path + '/reextract', json={'expected_revision': 2})
+    assert same.json()['extraction_revision'] == 2
+    result = client.post(path + '/review', json={**review, 'extraction_revision': 2})
+    assert result.status_code == 200
+    assert result.json()['reviewed_features']['enrollment'] == 130
+    assert client.get(path + '/extractions/1').json()['reviews'] == previous['reviews']
+
+
+def test_reextract_validates_original_bytes(client):
+    uploaded = client.post('/api/v5/protocols/text', json={
+        'title': 'Original', 'text': 'Study design\nAn illustrative protocol with simulated data.',
+    }).json()
+    protocol_dir = client.app.state.project_registry(uploaded['project_id']).root / 'protocols'
+    (protocol_dir / (uploaded['id'] + '.txt')).write_text('Different original text.', encoding='utf-8')
+    response = client.post('/api/v5/protocols/' + uploaded['id'] + '/reextract', json={'expected_revision': 1})
+    assert response.status_code == 409
+    assert 'checksum' in response.json()['detail']
+
+
 def test_corrections_preserve_original_upload(client):
     import hashlib
     raw=b'nct_id,title,enrollment\nNCT00000001,Software test,invalid\n'

@@ -9,6 +9,8 @@ import math
 from pathlib import Path
 import re
 
+from .protocol_outline import extract_outline
+
 DOMAIN_NAMES = {
     'design': 'Study design complexity', 'eligibility': 'Eligibility complexity',
     'patient': 'Patient burden', 'site': 'Site / operational burden',
@@ -27,6 +29,30 @@ DOMAIN_PATTERNS = {
 
 
 MAX_PROTOCOL_BYTES = 25 * 1024 * 1024
+
+
+def _word_fragmentation(text: str) -> tuple[int, float]:
+    words = re.findall(r'[A-Za-z]+', text)
+    fragments = sum(len(word) == 1 and word.lower() not in {'a', 'i'} for word in words)
+    return fragments, fragments / len(words) if words else 0
+
+
+def _embedded_page_text(page) -> tuple[str, str]:
+    text = page.extract_text() or ''
+    fragments, ratio = _word_fragmentation(text)
+    if fragments < 30 or ratio < 0.35:
+        return text, 'embedded text'
+    # Some generated PDFs expose glyph fragments as separate words. Layout
+    # extraction uses their positions without trying to rewrite the source.
+    try:
+        layout = page.extract_text(extraction_mode='layout', layout_mode_space_vertically=False) or ''
+    except (TypeError, ValueError):
+        return text, 'embedded text'
+    _, layout_ratio = _word_fragmentation(layout)
+    if len(layout.strip()) >= 30 and layout_ratio <= ratio * 0.8:
+        return layout, 'embedded text (layout)'
+    return text, 'embedded text'
+
 
 def extract_document(raw: bytes, filename: str) -> dict:
     if not raw or len(raw) > MAX_PROTOCOL_BYTES:
@@ -49,8 +75,7 @@ def extract_document(raw: bytes, filename: str) -> dict:
                 contents = page.get_contents()
                 if contents is not None and len(contents.get_data()) > 4 * 1024 * 1024:
                     raise ValueError('A PDF page is too large to extract safely.')
-                text = page.extract_text() or ''
-                method = 'embedded text'
+                text, method = _embedded_page_text(page)
                 if len(text.strip()) < 20:
                     from .protocol_ocr import page_ocr
                     recovered = page_ocr(raw, number - 1)
@@ -124,6 +149,7 @@ def extract_document(raw: bytes, filename: str) -> dict:
         features['enrollment'] = next(iter(enrollment))
     return {'source_sha256': hashlib.sha256(raw).hexdigest(), 'text_sha256': hashlib.sha256(text.encode()).hexdigest(),
             'pages': pages, 'text': text, 'features': features, 'evidence': evidence[:200], 'domains': domains,
+            'outline': extract_outline(pages),
             'composite_score': None, 'review_status': 'pending',
             'warnings': ['Rule-extracted candidates require human review. A mentioned phase may refer to a prior study.',
                          'Evidence counts are not burden scores. Unknown domains remain unknown.',

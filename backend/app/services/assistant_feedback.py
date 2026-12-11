@@ -70,8 +70,10 @@ def list_feedback(store, project_id, status=None, dataset_id=None):
     params = {'project':project_id,'status':status,'dataset':dataset_id}
     rows = store.execute('''SELECT f.*,m.content AS assistant_reply,m.metadata AS source_metadata,
         (SELECT q.content FROM v5_messages q WHERE q.conversation_id=f.conversation_id
-         AND q.role='user' AND q.status='complete' AND q.created_at<=m.created_at
-         ORDER BY q.created_at DESC,q.id DESC LIMIT 1) AS question
+         AND q.role='user' AND q.status='complete'
+         AND ((m.message_order IS NULL AND q.message_order IS NULL AND q.created_at<=m.created_at)
+              OR q.message_order<m.message_order)
+         ORDER BY q.message_order DESC NULLS LAST,q.created_at DESC,q.id DESC LIMIT 1) AS question
         FROM v5202_assistant_feedback f JOIN v5_messages m ON m.id=f.message_id
         JOIN v5_conversations c ON c.id=f.conversation_id AND c.project_id=f.project_id AND c.user_id=f.user_id
         WHERE f.project_id=:project AND m.status='complete' AND m.role='assistant'

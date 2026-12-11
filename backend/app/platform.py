@@ -656,9 +656,15 @@ def create_app(config: Settings | None = None):
         row.pop('busy_until',None)
         return row,project,user
 
+    # Retain the legacy ordering for messages written before the database sequence existed.
+    messages_sql = '''SELECT id,role,content,status,created_at,metadata FROM v5_messages
+        WHERE conversation_id=:id ORDER BY message_order NULLS FIRST,created_at,id'''
+
+    def public_messages(rows):
+        return [{**{k:v for k,v in row.items() if k != 'metadata'},**json.loads(row['metadata'])} for row in rows]
+
     def messages_for(identifier):
-        rows=store.execute('SELECT * FROM v5_messages WHERE conversation_id=:id ORDER BY created_at,id',{'id':identifier},True)
-        return [{**{k:v for k,v in row.items() if k not in {'metadata','conversation_id'}},**json.loads(row['metadata'])} for row in rows]
+        return public_messages(store.execute(messages_sql,{'id':identifier},True))
 
     def save_message(identifier,role,content,status,metadata=None):
         row={'id':uuid.uuid4().hex,'conversation':identifier,'role':role,'content':content,'status':status,'created':now(),'metadata':json.dumps(metadata or {})}
@@ -832,8 +838,8 @@ def create_app(config: Settings | None = None):
                 conn.execute(text('INSERT INTO v5_audit (id,project_id,user_id,action,details,created_at) VALUES (:id,:project,:user,:action,:details,:created)'),
                              {'id':uuid.uuid4().hex,'project':project['id'],'user':user['id'],'action':'chat.completed',
                               'details':json.dumps({'conversation_id':identifier,'provider':selected,'model':result['model'],'profile':profile}),'created':created})
-                rows=conn.execute(text('SELECT * FROM v5_messages WHERE conversation_id=:id ORDER BY created_at,id'),{'id':identifier}).mappings().all()
-                messages=[{**{k:v for k,v in row.items() if k not in {'metadata','conversation_id'}},**json.loads(row['metadata'])} for row in rows]
+                rows=conn.execute(text(messages_sql),{'id':identifier}).mappings().all()
+                messages=public_messages(rows)
             state['complete']=True
             return {**result,'conversation_id':identifier,'messages':messages}
 
@@ -908,6 +914,10 @@ def create_app(config: Settings | None = None):
     attach_assistant_v5202(app,store,config)
     from .science_studio import attach_science_studio
     attach_science_studio(app,store,config)
+    from .cdisc_library import attach_cdisc_library
+    attach_cdisc_library(app)
+    from .clinical_programming import attach_clinical_programming
+    attach_clinical_programming(app)
     dist=config.path(config.frontend_dist)
     if dist.is_dir() and (dist/'index.html').is_file():
         app.mount('/',StaticFiles(directory=dist,html=True),name='frontend')

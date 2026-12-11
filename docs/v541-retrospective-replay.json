@@ -1,0 +1,265 @@
+{
+  "created_at_utc": "2026-12-11T12:10:44.487365+00:00",
+  "evidence_scope": "Retrospective frozen test with observed outcomes. All-trial ranking is an offline research scenario. Row-level Wilson intervals describe observed proportions and do not measure workflow benefit.",
+  "selection_rule": "Rank all retained scores in descending order, break ties by NCT ID, and use floor(n \u00d7 budget / 100) review slots.",
+  "prediction_sha256": "2319dc302f281a609abcdc80a53166a230d217ef81cbd233cc0b94350a0fb43b",
+  "manifest_sha256": "045d0374e6e3ca49700e46f856b0a335bbd9a1da7684973f9ca3424fa45895f5",
+  "branch": "design_task_selected",
+  "outcome": "Observed duration greater than 1105 days",
+  "n": 8299,
+  "events": 266,
+  "duration": {
+    "mae_days": 244.26039153861197,
+    "rmse_days": 313.71060913486536,
+    "median_absolute_error_days": 187.86219926345666,
+    "ranges": [
+      {
+        "observed_days": [
+          0,
+          180.0
+        ],
+        "n": 2549,
+        "mae_days": 220.37257591069746,
+        "rmse_days": 280.078387431619,
+        "bias_days": 219.8739103203502
+      },
+      {
+        "observed_days": [
+          180.0,
+          365.0
+        ],
+        "n": 1970,
+        "mae_days": 225.04473793524568,
+        "rmse_days": 294.44782158921583,
+        "bias_days": 182.3520662583073
+      },
+      {
+        "observed_days": [
+          365.0,
+          730.0
+        ],
+        "n": 2417,
+        "mae_days": 208.05509504293735,
+        "rmse_days": 253.93419224103454,
+        "bias_days": 25.372342535004627
+      },
+      {
+        "observed_days": [
+          730.0,
+          null
+        ],
+        "n": 1363,
+        "mae_days": 380.9097541682754,
+        "rmse_days": 461.37272907775633,
+        "bias_days": -359.29647339202774
+      }
+    ]
+  },
+  "risk": {
+    "roc_auc": 0.81513381362032,
+    "average_precision": 0.11592623056038788,
+    "brier": 0.052566768901676726,
+    "thresholds": [
+      {
+        "cutoff": 0.5,
+        "screened": 8299,
+        "reviewed": 311,
+        "tp": 55,
+        "fp": 256,
+        "fn": 211,
+        "tn": 7777,
+        "sensitivity": 0.20676691729323307,
+        "sensitivity_ci95": [
+          0.16244053352978718,
+          0.259442224287425
+        ],
+        "precision": 0.17684887459807075,
+        "precision_ci95": [
+          0.13846297691027618,
+          0.22312046653809178
+        ],
+        "specificity": 0.9681314577368355,
+        "f1": 0.19064124783362218,
+        "accuracy": 0.9437281600192794,
+        "false_alerts_per_100": 3.084709001084468,
+        "false_alert_fraction_ci95": [
+          0.027338722121307897,
+          0.034789581951351393
+        ]
+      },
+      {
+        "cutoff": 0.3,
+        "screened": 8299,
+        "reviewed": 1006,
+        "tp": 123,
+        "fp": 883,
+        "fn": 143,
+        "tn": 7150,
+        "sensitivity": 0.462406015037594,
+        "sensitivity_ci95": [
+          0.40345033993443197,
+          0.5224320649139285
+        ],
+        "precision": 0.12226640159045726,
+        "precision_ci95": [
+          0.10344739202863651,
+          0.1439592247609556
+        ],
+        "specificity": 0.8900784264907258,
+        "f1": 0.19339622641509435,
+        "accuracy": 0.8763706470659115,
+        "false_alerts_per_100": 10.639836124834318,
+        "false_alert_fraction_ci95": [
+          0.0999455157703285,
+          0.11321542047041673
+        ]
+      },
+      {
+        "cutoff": 0.2,
+        "screened": 8299,
+        "reviewed": 2049,
+        "tp": 186,
+        "fp": 1863,
+        "fn": 80,
+        "tn": 6170,
+        "sensitivity": 0.6992481203007519,
+        "sensitivity_ci95": [
+          0.6416222496593339,
+          0.7512010046443552
+        ],
+        "precision": 0.09077598828696926,
+        "precision_ci95": [
+          0.07909047770627202,
+          0.10399305132407287
+        ],
+        "specificity": 0.7680816631395494,
+        "f1": 0.16069114470842333,
+        "accuracy": 0.765875406675503,
+        "false_alerts_per_100": 22.448487769610797,
+        "false_alert_fraction_ci95": [
+          0.21563667302240475,
+          0.23358802641566784
+        ]
+      },
+      {
+        "cutoff": 0.1,
+        "screened": 8299,
+        "reviewed": 4021,
+        "tp": 243,
+        "fp": 3778,
+        "fn": 23,
+        "tn": 4255,
+        "sensitivity": 0.9135338345864662,
+        "sensitivity_ci95": [
+          0.8736004138103004,
+          0.9416931328577338
+        ],
+        "precision": 0.06043272817707038,
+        "precision_ci95": [
+          0.05347869660625971,
+          0.06822583854932404
+        ],
+        "specificity": 0.5296900286318934,
+        "f1": 0.11336599020293912,
+        "accuracy": 0.5419930112061694,
+        "false_alerts_per_100": 45.523557055066874,
+        "false_alert_fraction_ci95": [
+          0.44454459160949183,
+          0.4659679716274397
+        ]
+      }
+    ],
+    "budgets": [
+      {
+        "budget_per_100_screened": 5,
+        "review_slots": 414,
+        "random_expected_true_positives": 13.269550548258826,
+        "maximum_possible_sensitivity": 1.0,
+        "screened": 8299,
+        "reviewed": 414,
+        "tp": 63,
+        "fp": 351,
+        "fn": 203,
+        "tn": 7682,
+        "sensitivity": 0.23684210526315788,
+        "sensitivity_ci95": [
+          0.18972428942742986,
+          0.29145254451109387
+        ],
+        "precision": 0.15217391304347827,
+        "precision_ci95": [
+          0.12078333035636522,
+          0.18996002954658836
+        ],
+        "specificity": 0.9563052408813644,
+        "f1": 0.18529411764705883,
+        "accuracy": 0.9332449692734064,
+        "false_alerts_per_100": 4.229425231955657,
+        "false_alert_fraction_ci95": [
+          0.038171803245783203,
+          0.04684023297355577
+        ]
+      },
+      {
+        "budget_per_100_screened": 10,
+        "review_slots": 829,
+        "random_expected_true_positives": 26.571153150982045,
+        "maximum_possible_sensitivity": 1.0,
+        "screened": 8299,
+        "reviewed": 829,
+        "tp": 106,
+        "fp": 723,
+        "fn": 160,
+        "tn": 7310,
+        "sensitivity": 0.39849624060150374,
+        "sensitivity_ci95": [
+          0.34150828814568834,
+          0.4583742049448851
+        ],
+        "precision": 0.1278648974668275,
+        "precision_ci95": [
+          0.10683694745915678,
+          0.15232577377031498
+        ],
+        "specificity": 0.9099962654052035,
+        "f1": 0.19360730593607306,
+        "accuracy": 0.8936016387516569,
+        "false_alerts_per_100": 8.711892999156525,
+        "false_alert_fraction_ci95": [
+          0.08124101004913112,
+          0.09337890362878515
+        ]
+      },
+      {
+        "budget_per_100_screened": 20,
+        "review_slots": 1659,
+        "random_expected_true_positives": 53.174358356428485,
+        "maximum_possible_sensitivity": 1.0,
+        "screened": 8299,
+        "reviewed": 1659,
+        "tp": 167,
+        "fp": 1492,
+        "fn": 99,
+        "tn": 6541,
+        "sensitivity": 0.6278195488721805,
+        "sensitivity_ci95": [
+          0.5682961683354232,
+          0.6837036551801511
+        ],
+        "precision": 0.10066305003013863,
+        "precision_ci95": [
+          0.08709450774567395,
+          0.11607667073835007
+        ],
+        "specificity": 0.8142661521224948,
+        "f1": 0.1735064935064935,
+        "accuracy": 0.8082901554404145,
+        "false_alerts_per_100": 17.978069646945414,
+        "false_alert_fraction_ci95": [
+          0.17166769056937337,
+          0.18819001280113956
+        ]
+      }
+    ]
+  }
+}

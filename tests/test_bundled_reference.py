@@ -13,11 +13,16 @@ from backend.app.services.data_service import DatasetRegistry
 REFERENCE_ID = 'registry-v5205'
 
 
-def registry_at(path):
-    return DatasetRegistry(Settings(storage_dir=str(path), _env_file=None))
+@pytest.fixture
+def registry_at(request):
+    def open_registry(path):
+        registry = DatasetRegistry(Settings(storage_dir=str(path), _env_file=None))
+        request.addfinalizer(registry.engine.dispose)
+        return registry
+    return open_registry
 
 
-def test_new_projects_register_real_reference_without_copying_or_reading_table(tmp_path, monkeypatch):
+def test_new_projects_register_real_reference_without_copying_or_reading_table(tmp_path, monkeypatch, registry_at):
     def no_table_read(*args, **kwargs):
         pytest.fail('Project creation must not read the public table.')
     monkeypatch.setattr(pd, 'read_parquet', no_table_read)
@@ -37,7 +42,7 @@ def test_new_projects_register_real_reference_without_copying_or_reading_table(t
     assert len(json.dumps(reference)) < 20000
 
 
-def test_real_reference_preserves_source_values_and_reuses_verified_cache(tmp_path, monkeypatch):
+def test_real_reference_preserves_source_values_and_reuses_verified_cache(tmp_path, monkeypatch, registry_at):
     registry = registry_at(tmp_path)
     frame = registry.frame(REFERENCE_ID)
     assert len(frame) == 101135 and frame.nct_id.is_unique
@@ -62,7 +67,7 @@ def test_real_reference_preserves_source_values_and_reuses_verified_cache(tmp_pa
     assert sum(summary['phase_counts'].values()) == 101135
 
 
-def test_research_snapshot_supports_reference_without_a_canonical_csv(tmp_path):
+def test_research_snapshot_supports_reference_without_a_canonical_csv(tmp_path, registry_at):
     registry = registry_at(tmp_path)
     from backend.app.services.research_workspace import ResearchWorkspace
     source = registry.frame(REFERENCE_ID).iloc[0]
@@ -125,7 +130,7 @@ def test_public_reference_rejects_symlinks(tmp_path, target):
         reference.frame()
 
 
-def test_db_metadata_cannot_redirect_a_private_upload_to_public_files(tmp_path):
+def test_db_metadata_cannot_redirect_a_private_upload_to_public_files(tmp_path, registry_at):
     registry = registry_at(tmp_path)
     dataset = registry.register_bytes(b'nct_id,title\nPRIVATE,Private upload\n', 'private.csv',
                                       provenance={'reference_path': '/etc/passwd', 'reference_id': REFERENCE_ID})
@@ -136,7 +141,7 @@ def test_db_metadata_cannot_redirect_a_private_upload_to_public_files(tmp_path):
     assert registry.dataset_path(dataset['id']).parent == registry.root / 'datasets'
 
 
-def test_db_metadata_cannot_replace_public_reference_identity(tmp_path):
+def test_db_metadata_cannot_replace_public_reference_identity(tmp_path, registry_at):
     registry = registry_at(tmp_path)
     original = registry.get_dataset(REFERENCE_ID)
     altered = {**original, 'row_count': 5, 'sha256': 'fake', 'is_fixture': True,

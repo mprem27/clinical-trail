@@ -1,4 +1,11 @@
-export type Evidence={source:'clinicaltrials'|'pubmed'|'openfda';id:string;title:string;summary:string;url:string;citation:string;published_at:string|null;retrieved_at:string};
+export type RegistryDetails={
+ phases:string[];status:string|null;enrollment:number|null;enrollment_type:string|null;sponsor:string|null;
+ conditions:string[];interventions:string[];has_results:boolean|null;documents_reported:number|null;
+ study_start?:string|null;primary_completion?:string|null;study_completion?:string|null;
+ eligibility_excerpt?:string|null;primary_outcomes?:string[];secondary_outcomes?:string[];
+ locations_reported?:number|null;countries?:string[];
+};
+export type Evidence={source:'clinicaltrials'|'pubmed'|'europepmc'|'openfda';id:string;title:string;summary:string;url:string;citation:string;published_at:string|null;retrieved_at:string;trial?:RegistryDetails|null};
 export type Bookmark={id:string;project_id:string;created_by:string;created_at:string;evidence:Evidence};
 export type Verification={required:boolean;verified:boolean;verified_at:string|null;delivery_configured:boolean;available:boolean;reason:string|null;email:string|null};
 const base=(import.meta.env.VITE_API_BASE_URL||'/api/v1').replace(/\/v1\/?$/,'/v5.2');

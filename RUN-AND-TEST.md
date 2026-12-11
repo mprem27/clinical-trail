@@ -1,11 +1,13 @@
-# Clinical Trial Intelligence Workbench 5.4.0
+# Clinical Trial Intelligence Workbench 5.4.1
 ## Run on Windows
-1. Extract the entire ZIP to a short path, such as `C:\CTI\v540`. Open the inner folder containing `START_DOCKER_WINDOWS.bat`. Keep the previous installation and its private configuration in their own folder.
+1. Extract the entire ZIP to a short path, such as `C:\CTI\v541`. Open the inner folder containing `START_DOCKER_WINDOWS.bat`. Keep the previous installation and its private configuration in their own folder.
 2. Install Python 3.12 with the Windows launcher and start Docker Desktop in Linux-container mode. Wait for the engine to be ready. First-time dependency and image downloads require internet access.
-3. Double-click **START_DOCKER_WINDOWS.bat**. Wait for the healthy service message. Open **http://localhost:8000**. Check **http://localhost:8000/api/v1/health** for version **5.4.0**.
+3. Double-click **START_DOCKER_WINDOWS.bat**. Wait for the healthy service message. Open **http://localhost:8000**. Check **http://localhost:8000/api/v1/health** for version **5.4.1**.
 4. For a fresh installation, use the private `SETUP_TOKEN` in the generated `.env` to create the first owner. Choose a password of at least 12 characters. Sign in and open or create a project. Select the public registry cohort. The sample fixture is for software checks.
 5. To stop, run `docker compose stop` from that folder. To resume, run the launcher again. Existing study records and accounts live in the database and storage volumes.
 6. For a native Windows installation, install Python 3.12 and PostgreSQL, run **SETUP_WINDOWS.bat**, **CONNECT_DATABASE_WINDOWS.bat**, then **START_WINDOWS.bat**. The ZIP includes the built interface. Node is needed for frontend development and browser tests.
+
+See [Windows setup and running guide](WINDOWS_SETUP_AND_RUNNING_GUIDE.md) for R, CDISC credentials and the local validator tools. See the [manual testing guide](COMPLETE_MANUAL_TESTING_GUIDE.md) for authenticated, live-source and participant-data checks.
 
 ### First workflow
 Open **More tools → Data Manager**. Select a study-level CSV or Excel workbook. Choose **Preview and map columns**, select the worksheet if applicable, and map the study identifier to `nct_id` and title to `title`. Preview shows the first five rows. Choose whether to remove identical rows, then **Validate & import**. For a reported row error, expand **Correct source cells before import**, select the source row and column, enter the replacement value, and queue the correction. Validation is repeated on import. The import records changes separately from the original bytes. Imported source bytes are retained. This importer expects one record per study. Patient case reports, individual observations and participant identifiers need a different data model.
@@ -39,7 +41,7 @@ Use a separate test project and public or synthetic files. The table lists manua
 | Settings | Inspect model quality and source identity. In authenticated mode test password reset using a configured test mailbox. | Quality results identify their cohort. The reset link is single use and the new password works. |
 | Science Studio | Compare enrollment-only, dated and sparse inputs. Switch study and dataset. Play, pause, save draft, reload and export. | Values and captions follow their source. The study ID changes and missing values stay explicit. |
 | Research home | Follow the shortcuts to the registry and study workspace. | Shortcuts open the indicated section in the same project. |
-| Research sources | Search a public source and open one cited record. | Source attribution is visible. Network failures produce an understandable status. |
+| Research sources | Search ClinicalTrials.gov, load another page and open a trial. Search Europe PMC and save a publication. | Unique records, source attribution and the saved citation appear. Network failures produce an understandable status. |
 | Saved library | Save a supported source, reopen the tab and reload. | The entry belongs to the current project and opens the original source. |
 | Research Hub | Request study evidence and inspect similarity results. | Results name the selected study and comparison population. |
 | Complexity Lab | Inspect a record with a missing component and one with a reported zero. | Coverage distinguishes missing fields from observed zero burden. |
@@ -55,6 +57,8 @@ Use a separate test project and public or synthetic files. The table lists manua
 | Recruitment | Inspect a study with actual enrollment and one with only planned enrollment. | Labels preserve the distinction. Missing recruitment history stays unavailable. |
 | What-If Lab | Change one scenario input, then restore the original. | Baseline and scenario are labelled separately and show their inputs. |
 | Data Fusion | Open a study supported by a composite model. | Component information corresponds to the model returned for that study. |
+| CDISC Standards | Check catalog, SDTM, CDASH, ADaM and dated terminology controls with the owner account. | An entitled key returns the selected metadata and source checksum. The missing-key state provides setup guidance. |
+| Clinical Programming | Use the synthetic participant CSV to generate DM, ADSL, Define-XML and summary exports. Import the original CORE or Pinnacle 21 report. | The export passes its offline verification. The report shows original findings and limitations. |
 | Access Control | Test owner, researcher, reviewer and viewer accounts. Try a write as viewer and a cross-project lookup. | Only authorized actions succeed. Project data stays scoped. |
 
 ### Automated checks

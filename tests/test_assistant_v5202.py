@@ -45,8 +45,11 @@ def completed_message(client):
     return chat, messages[-1], messages[-2]
 
 
-def test_feedback_requires_actual_complete_assistant_and_owner_scope(assistant_owner):
+def test_feedback_requires_actual_complete_assistant_and_owner_scope(assistant_owner, monkeypatch):
+    from backend.app import platform
     client, project, _ = assistant_owner
+    stamp = platform.now()
+    monkeypatch.setattr(platform, 'now', lambda: stamp)
     chat, answer, question = completed_message(client)
     payload = {'rating':2, 'comment':'Explain why PCI is descriptive.', 'dataset_id':'sample-fixture'}
     for identifier in ('0' * 32, question['id']):
@@ -59,6 +62,11 @@ def test_feedback_requires_actual_complete_assistant_and_owner_scope(assistant_o
     assert record['project_id'] == project['id'] and record['conversation_id'] == chat['id']
     assert record['message_id'] == answer['id'] and record['review_status'] == 'pending'
     assert client.post(path, json={**payload, 'rating':4}).json()['feedback']['id'] == record['id']
+    next_turn = client.post('/api/v5/conversations/' + chat['id'] + '/messages',
+                            json={'message':'Explain the trial phase','dataset_id':'sample-fixture'})
+    assert next_turn.status_code == 200
+    listed = client.get('/api/v5/projects/' + project['id'] + '/assistant-feedback').json()['items']
+    assert listed[0]['question'] == question['content']
     second = client.post('/api/v5/projects', json={'name':'Unrelated'}).json()
     client.headers['X-Project-ID'] = second['id']
     assert client.post(path, json=payload).status_code == 404

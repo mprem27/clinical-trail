@@ -1,0 +1,40 @@
+{
+  "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+  "query": "AREA[NCTId]NCT04609904",
+  "requested_maximum": 5,
+  "retrieved_at": "2026-12-11T12:23:53.665819+00:00",
+  "snapshot_type": "latest registry state",
+  "baseline_provenance": false,
+  "response_pages": 1,
+  "sha256": "759ca3e3ae53cacfeb3f9c4899e8ae6b28a39027103c3ae05f010835c550eb09",
+  "result": {
+    "source": "clinicaltrials",
+    "id": "NCT04609904",
+    "title": "Study to Assess PT010 in Adult and Adolescent Participants With Inadequately Controlled Asthma (LOGOS)",
+    "summary": "This is a variable length study to evaluate the efficacy and safety of budesonide/glycopyrronium/formoterol inhaler in adults and adolescents with severe asthma inadequately controlled with standard of care.",
+    "url": "https://clinicaltrials.gov/study/NCT04609904",
+    "citation": "ClinicalTrials.gov \u00b7 NCT04609904",
+    "published_at": "2026-07-02",
+    "retrieved_at": "2026-12-11T12:23:54.259576+00:00",
+    "trial": {
+      "phases": [
+        "PHASE3"
+      ],
+      "status": "COMPLETED",
+      "enrollment": 2187,
+      "enrollment_type": "ACTUAL",
+      "sponsor": "AstraZeneca",
+      "conditions": [
+        "Asthma"
+      ],
+      "interventions": [
+        "BGF MDI 320/28.8/9.6 \u03bcg",
+        "BGF MDI 320/14.4/9.6 \u03bcg",
+        "BFF MDI 320/9.6 \u03bcg",
+        "BFF pMDI 320/9 \u03bcg"
+      ],
+      "has_results": true,
+      "documents_reported": 2
+    }
+  }
+}

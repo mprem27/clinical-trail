@@ -1,0 +1,24 @@
+dataset,variable,label,type,origin,source,mandatory
+DM,STUDYID,Study Identifier,text,Predecessor,Participant CSV STUDYID,Yes
+DM,DOMAIN,Domain Abbreviation,text,Assigned,Constant DM,Yes
+DM,USUBJID,Unique Subject Identifier,text,Predecessor,Participant CSV USUBJID,Yes
+DM,SUBJID,Subject Identifier for the Study,text,Predecessor,Participant CSV SUBJID,Yes
+DM,RFSTDTC,Subject Reference Start Date/Time,text,Predecessor,Participant CSV RFSTDTC,No
+DM,RFXSTDTC,Date/Time of First Study Treatment,text,Predecessor,Participant CSV RFXSTDTC,No
+DM,AGE,Age,integer,Predecessor,Participant CSV AGE_YEARS as an integer,No
+DM,AGEU,Age Units,text,Derived,YEARS when participant AGE_YEARS is present,No
+DM,SEX,Sex,text,Predecessor,Participant CSV SEX,No
+DM,ARMCD,Planned Arm Code,text,Predecessor,Participant CSV ARMCD,No
+DM,ARM,Description of Planned Arm,text,Predecessor,Participant CSV ARM,No
+DM,ACTARMCD,Actual Arm Code,text,Predecessor,Participant CSV ACTARMCD,No
+DM,ACTARM,Description of Actual Arm,text,Predecessor,Participant CSV ACTARM,No
+DM,COUNTRY,Country,text,Predecessor,Participant CSV COUNTRY,No
+ADSL,STUDYID,Study Identifier,text,Predecessor,DM.STUDYID,Yes
+ADSL,USUBJID,Unique Subject Identifier,text,Predecessor,DM.USUBJID,Yes
+ADSL,SUBJID,Subject Identifier for the Study,text,Predecessor,DM.SUBJID,Yes
+ADSL,AGE,Age,integer,Predecessor,DM.AGE,No
+ADSL,AGEU,Age Units,text,Predecessor,DM.AGEU,No
+ADSL,SEX,Sex,text,Predecessor,DM.SEX,No
+ADSL,TRT01P,Planned Treatment for Period 01,text,Predecessor,DM.ARM,No
+ADSL,TRT01A,Actual Treatment for Period 01,text,Predecessor,DM.ACTARM,No
+ADSL,TRTSDT,Date of First Exposure to Treatment,integer,Derived,Full DM.RFXSTDTC date using admiral with no imputation,No

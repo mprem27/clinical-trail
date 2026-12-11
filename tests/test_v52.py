@@ -67,6 +67,70 @@ def test_sources_fixed_hosts_and_citations(source):
     assert len(seen) <= 2
 
 
+def test_nct_lookup_keeps_zero_distinct_from_missing():
+    from backend.app.research_sources import search
+
+    def upstream(request):
+        assert request.url.params['query.term'] == 'AREA[NCTId]NCT01234567'
+        return httpx.Response(200, json={'totalCount': 1, 'studies': [{
+            'hasResults': False,
+            'protocolSection': {
+                'identificationModule': {'nctId': 'NCT01234567', 'briefTitle': 'Software fixture'},
+                'designModule': {'phases': ['PHASE1'], 'enrollmentInfo': {'count': 0, 'type': 'ACTUAL'}},
+                'conditionsModule': {'conditions': ['Example condition']},
+                'statusModule': {'startDateStruct': {'date':'2018-09'}},
+                'eligibilityModule': {'eligibilityCriteria':'<b>Inclusion</b>\nAdults aged 18 and older.'},
+                'outcomesModule': {'primaryOutcomes':[{'measure':'Example endpoint'}]},
+                'contactsLocationsModule': {'locations':[{'country':'Canada'}, {'country':'Canada'}]},
+            },
+        }]})
+
+    with httpx.Client(transport=httpx.MockTransport(upstream)) as client:
+        item = search('clinicaltrials', 'nct01234567', client=client)['items'][0]
+    assert item['trial']['phases'] == ['PHASE1']
+    assert item['trial']['enrollment'] == 0
+    assert item['trial']['has_results'] is False
+    assert item['trial']['documents_reported'] is None
+    assert item['trial']['study_start'] == '2018-09'
+    assert item['trial']['eligibility_excerpt'] == 'Inclusion Adults aged 18 and older.'
+    assert item['trial']['primary_outcomes'] == ['Example endpoint']
+    assert item['trial']['countries'] == ['Canada'] and item['trial']['locations_reported'] == 2
+
+
+@pytest.mark.parametrize('source, param, next_token_key, host', [
+    ('clinicaltrials', 'pageToken', 'nextPageToken', 'clinicaltrials.gov'),
+    ('europepmc', 'cursorMark', 'nextCursorMark', 'www.ebi.ac.uk'),
+])
+def test_source_pagination_follows_only_fixed_provider(source, param, next_token_key, host):
+    from backend.app.research_sources import search
+
+    cursor = 'Z==+valid=3'
+
+    def upstream(request):
+        assert request.url.host == host
+        next_page = request.url.params.get(param) == cursor
+        identifier = '2' if next_page else '1'
+        if source == 'europepmc':
+            assert request.url.path == '/europepmc/webservices/rest/search'
+            payload = {'hitCount':2, 'resultList':{'result':[{'source':'MED','id':identifier,
+                       'title':'<b>Example publication</b>','journalTitle':'Example Journal'}]}}
+        else:
+            payload = {'totalCount':2, 'studies':[{'protocolSection':{'identificationModule':{
+                       'nctId':f'NCT0000000{identifier}', 'briefTitle':'Example study'}}}]}
+        # A repeated upstream cursor must never leave the interface stuck in a paging loop.
+        payload[next_token_key] = cursor
+        return httpx.Response(200, json=payload)
+
+    with httpx.Client(transport=httpx.MockTransport(upstream)) as client:
+        first = search(source, 'rehabilitation', 1, client=client)
+        second = search(source, 'rehabilitation', 1, cursor=first['next_cursor'], client=client)
+    assert first['next_cursor'] == cursor and second['next_cursor'] is None
+    assert first['items'][0]['id'] != second['items'][0]['id']
+    if source == 'europepmc':
+        assert second['items'][0]['url'] == 'https://europepmc.org/article/MED/2'
+        assert second['items'][0]['title'] == 'Example publication'
+
+
 @pytest.mark.parametrize('kind',['timeout','malformed','oversize','redirect'])
 def test_sources_bound_untrusted_upstream(kind):
     from backend.app.research_sources import search, SourceUnavailable
@@ -193,7 +257,8 @@ def test_search_endpoint_validates_access_limits_and_safe_failures(workspace,mon
     assert response.status_code == 200 and response.json()['items'] == [EVIDENCE]
     assert calls == [('pubmed','cancer',2)]
     for params in [{'source':'unknown','q':'cancer'},{'source':'pubmed','q':' '},
-                   {'source':'pubmed','q':'x','limit':21},{'source':'pubmed','q':'x'*301}]:
+                   {'source':'pubmed','q':'x','limit':21},{'source':'pubmed','q':'x'*301},
+                   {'source':'pubmed','q':'x','cursor':'token'},{'source':'clinicaltrials','q':'x','cursor':' ' }]:
         assert client.get('/api/v5.2/research/search',params=params).status_code == 422
     with TestClient(client.app) as anonymous:
         assert anonymous.get('/api/v5.2/research/search',params={'source':'pubmed','q':'cancer'},headers={'X-Project-ID':project['id']}).status_code == 401
@@ -213,6 +278,22 @@ def test_sources_empty_results_and_result_limit():
     with httpx.Client(transport=httpx.MockTransport(lambda r:httpx.Response(200,json={'studies':rows,'totalCount':10}))) as client:
         result = search('clinicaltrials','trial',2,client=client)
     assert len(result['items']) == 2 and result['total'] == 10
+
+
+def test_public_source_retries_a_transient_response_once(monkeypatch):
+    from backend.app import research_sources
+    attempts = []
+
+    def upstream(request):
+        attempts.append(request)
+        if len(attempts) == 1:
+            return httpx.Response(503)
+        return httpx.Response(200, json={'studies':[], 'totalCount':0})
+
+    monkeypatch.setattr(research_sources.time, 'sleep', lambda _: None)
+    with httpx.Client(transport=httpx.MockTransport(upstream)) as client:
+        result = research_sources.search('clinicaltrials', 'rehabilitation', client=client)
+    assert result['items'] == [] and len(attempts) == 2
 
 
 def test_mail_success_fragment_and_delivery_failure_cleanup(tmp_path,monkeypatch):

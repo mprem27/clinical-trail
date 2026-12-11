@@ -1,0 +1,68 @@
+{
+  "file": "KALOS_NCT04609878_Protocol.pdf",
+  "source_sha256": "c71b2dea54e1a2b547ae4e265eec740f872a88a04e7448568aaad3863bb26bf8",
+  "text_sha256": "b4d3fc7f877634031809d27b18b1581c7edc16b6a013d79fa0671c800386e4e3",
+  "pages": 192,
+  "methods": {
+    "embedded text (layout)": 191,
+    "embedded text": 1
+  },
+  "sampled_evidence": 126,
+  "valid_references": true,
+  "candidate_fields": [],
+  "domain_candidates": {
+    "design": 27,
+    "eligibility": 63,
+    "patient": 471,
+    "site": 295,
+    "endpoint": 213,
+    "geography": 72,
+    "intervention": 628
+  },
+  "structured_outline": {
+    "heading_pages": {
+      "design": [
+        18,
+        60,
+        178
+      ],
+      "endpoints": [
+        3,
+        4,
+        15,
+        35,
+        185
+      ],
+      "exclusion": [
+        71,
+        161
+      ],
+      "inclusion": [
+        68,
+        161
+      ],
+      "interventions": [
+        2,
+        76,
+        77,
+        89
+      ],
+      "primary_endpoints": [
+        41,
+        131,
+        137
+      ],
+      "schedule": [
+        23
+      ],
+      "secondary_endpoints": [
+        131
+      ]
+    },
+    "visit_reference_count": 15,
+    "undetected_headings": [],
+    "quotes_match_extracted_lines": true
+  },
+  "elapsed_seconds": 40.671,
+  "scope": "Operational extraction audit. Candidate counts do not establish clinical accuracy."
+}
